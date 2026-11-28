@@ -1,0 +1,3368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مِشكاة — رحلتك الشخصية في العبادة والثبات</title>
+
+  <!-- Arabic & Numeric Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tone.js for Gentle Synthesized Sound Effects -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'sans-serif'],
+            num: ['Inter', 'Cairo', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#EDF7F5',
+              100: '#D4ECE7',
+              200: '#A9D9CF',
+              300: '#75C0B2',
+              400: '#3FA190',
+              500: '#1D8474',
+              600: '#15695C',
+              700: '#12534A',
+              800: '#11443E',
+              900: '#0E3733',
+            },
+            gold: {
+              100: '#FDF4E3',
+              400: '#DFB054',
+              500: '#C89533',
+            },
+            surface: {
+              light: '#F3F6F5',
+              card: '#FFFFFF',
+              dark: '#0C1716',
+              darkCard: '#132321',
+            }
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(17, 68, 62, 0.06)',
+            pill: '0 2px 10px -1px rgba(17, 68, 62, 0.14)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base typography & smooth rendering */
+    body {
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(21, 105, 92, 0.25);
+      border-radius: 999px;
+    }
+
+    /* Checkmark pop animation */
+    @keyframes checkPop {
+      0% { transform: scale(0.82); }
+      50% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    .animate-check {
+      animation: checkPop 0.24s ease-out;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-view {
+      animation: fadeSlideUp 0.28s ease-out;
+    }
+
+    /* Habit completion glow & micro-bounce */
+    @keyframes habitGlow {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(223, 176, 84, 0.55); }
+      45% { transform: scale(1.015); box-shadow: 0 0 0 8px rgba(29, 132, 116, 0.16); }
+      100% { transform: scale(1); box-shadow: 0 0 0 14px rgba(29, 132, 116, 0); }
+    }
+    .habit-just-completed {
+      animation: habitGlow 0.55s ease-out;
+    }
+
+    /* Floating +points popup on completion */
+    @keyframes floatPointsUp {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.75); }
+      20% { opacity: 1; transform: translate(-50%, -10px) scale(1.1); }
+      100% { opacity: 0; transform: translate(-50%, -48px) scale(0.95); }
+    }
+    .fx-float-points {
+      position: fixed;
+      pointer-events: none;
+      z-index: 70;
+      animation: floatPointsUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Sparkle burst particles */
+    @keyframes sparkleFly {
+      0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.25) rotate(var(--rot)); }
+    }
+    .fx-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 70;
+      animation: sparkleFly 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Full-day celebration confetti */
+    @keyframes confettiFall {
+      0% { opacity: 1; transform: translateY(-20px) translateX(0) rotate(0deg); }
+      85% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(105vh) translateX(var(--drift)) rotate(var(--spin)); }
+    }
+    .fx-confetti {
+      position: fixed;
+      top: -20px;
+      pointer-events: none;
+      z-index: 65;
+      animation: confettiFall var(--dur) ease-in forwards;
+    }
+
+    /* Celebration glowing lantern pulse */
+    @keyframes lanternAura {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(223, 176, 84, 0.45); }
+      50% { transform: scale(1.06); box-shadow: 0 0 0 18px rgba(223, 176, 84, 0); }
+    }
+    .celebration-aura {
+      animation: lanternAura 2.2s ease-in-out infinite;
+    }
+
+    /* Print optimization for PDF / Print report */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #e5e7eb !important;
+        break-inside: avoid;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-surface-light text-slate-800 dark:bg-surface-dark dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-brand-200 selection:text-brand-900">
+
+  <!-- =========================================================
+       TOP NAVIGATION HEADER
+       ========================================================= -->
+  <header class="no-print sticky top-0 z-40 bg-surface-light/90 dark:bg-surface-dark/90 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+
+        <!-- Brand Logo: Mishkat (مِشكاة) -->
+        <button onclick="switchTab('home')" class="flex items-center gap-2.5 group focus:outline-none text-right">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-700 to-brand-900 flex items-center justify-center shadow-pill group-hover:scale-105 transition-transform">
+            <!-- Custom Geometric Lantern / Arch SVG -->
+            <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 5C14.5 9.5 11 14.5 11 21.5V31.5C11 32.6 11.9 33.5 13 33.5H27C28.1 33.5 29 32.6 29 31.5V21.5C29 14.5 25.5 9.5 20 5Z" stroke="#E6F4F1" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M20 13L21.9 17.6L26.5 19.5L21.9 21.4L20 26L18.1 21.4L13.5 19.5L18.1 17.6L20 13Z" fill="#DFB054"/>
+              <path d="M15 33.5H25" stroke="#DFB054" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-xl font-extrabold tracking-tight text-brand-900 dark:text-white leading-none">مِشكاة</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-100 text-brand-800 dark:bg-brand-900/70 dark:text-brand-200">خاص</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">نورك اليومي في رحلة الثبات</p>
+          </div>
+        </button>
+
+        <!-- Center Navigation Pills (Matching reference layout) -->
+        <nav class="order-3 sm:order-2 w-full sm:w-auto flex items-center justify-center gap-2 bg-white/70 dark:bg-surface-darkCard/80 p-1.5 rounded-2xl border border-slate-200/70 dark:border-slate-800 shadow-sm">
+          <button id="nav-home" onclick="switchTab('home')" class="nav-pill flex-1 sm:flex-none px-5 py-2 rounded-xl text-sm font-bold transition-all duration-200">
+            الرئيسية
+          </button>
+          <button id="nav-reports" onclick="switchTab('reports')" class="nav-pill flex-1 sm:flex-none px-5 py-2 rounded-xl text-sm font-bold transition-all duration-200">
+            تقاريري
+          </button>
+          <button id="nav-profile" onclick="switchTab('profile')" class="nav-pill flex-1 sm:flex-none px-5 py-2 rounded-xl text-sm font-bold transition-all duration-200">
+            بروفايلي
+          </button>
+        </nav>
+
+        <!-- Left Utility Actions -->
+        <div class="order-2 sm:order-3 flex items-center gap-2">
+          <!-- Daily Tips Bell -->
+          <button onclick="openTipsModal()" title="نصائح وإلهام يومي" class="relative w-10 h-10 rounded-2xl bg-white dark:bg-surface-darkCard border border-slate-200/80 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:border-brand-400 hover:text-brand-700 transition-colors shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+            </svg>
+            <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-gold-400"></span>
+          </button>
+
+          <!-- Dark/Light Theme Toggle -->
+          <button onclick="toggleDarkMode()" title="تغيير المظهر" class="w-10 h-10 rounded-2xl bg-white dark:bg-surface-darkCard border border-slate-200/80 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:border-brand-400 transition-colors shadow-sm">
+            <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+            <svg id="icon-sun" class="w-5 h-5 hidden dark:block text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+          </button>
+
+          <!-- Sound Effects Toggle -->
+          <button id="btn-sound-toggle" onclick="toggleSoundEffects()" title="تشغيل أو كتم أصوات الإكمال" class="w-10 h-10 rounded-2xl bg-white dark:bg-surface-darkCard border border-slate-200/80 dark:border-slate-700 flex items-center justify-center text-brand-700 dark:text-brand-300 hover:border-brand-400 transition-colors shadow-sm">
+            <svg id="icon-sound-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+            </svg>
+            <svg id="icon-sound-off" class="w-5 h-5 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+            </svg>
+          </button>
+
+          <!-- User Chip (Opens Settings & Private Backup) -->
+          <button onclick="openSettingsModal()" class="flex items-center gap-2 pl-3 pr-1.5 py-1.5 rounded-2xl bg-white dark:bg-surface-darkCard border border-slate-200/80 dark:border-slate-700 hover:border-brand-400 transition-colors shadow-sm">
+            <span class="w-7 h-7 rounded-xl bg-brand-50 dark:bg-brand-900/60 flex items-center justify-center text-sm">🌿</span>
+            <span id="header-user-name" class="text-sm font-bold text-slate-700 dark:text-slate-200 max-w-[95px] truncate">صاحب المِشكاة</span>
+          </button>
+
+          <!-- Share App with a Friend -->
+          <button onclick="openShareModal()" title="مشاركة مِشكاة مع صديق" class="w-10 h-10 rounded-2xl bg-brand-50 dark:bg-brand-900/50 border border-brand-200/80 dark:border-brand-800 flex items-center justify-center text-brand-700 dark:text-brand-300 hover:bg-brand-100 dark:hover:bg-brand-900 transition-colors shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+            </svg>
+          </button>
+
+          <!-- Lock / Switch Account -->
+          <button onclick="lockOrLogoutAccount()" title="قفل أو تبديل الحساب" class="px-3 h-10 rounded-2xl bg-white dark:bg-surface-darkCard border border-slate-200/80 dark:border-slate-700 hover:border-rose-300 hover:text-rose-600 text-slate-600 dark:text-slate-300 text-xs font-bold transition-colors shadow-sm">
+            خروج
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Sync & Privacy Subtle Status Strip -->
+  <div id="sync-banner" class="no-print max-w-5xl mx-auto px-3 sm:px-6 pt-3 hidden">
+    <div class="flex items-center justify-between gap-2 px-4 py-2 rounded-2xl bg-brand-50 dark:bg-brand-900/30 border border-brand-200/60 dark:border-brand-800/50 text-xs text-brand-800 dark:text-brand-200">
+      <div class="flex items-center gap-2">
+        <span id="sync-dot" class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+        <span id="sync-text">جاري تجهيز سجلّك الخاص...</span>
+      </div>
+      <button onclick="openSettingsModal()" class="font-bold underline hover:text-brand-600">الخصوصية والنسخ الاحتياطي</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN APPLICATION VIEWS
+       ========================================================= -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 py-5 pb-16">
+
+    <!-- =======================================================
+         VIEW 1: HOME (الرئيسية)
+         ======================================================= -->
+    <section id="view-home" class="animate-view space-y-5">
+
+      <!-- Hero Greeting & Daily Progress Card -->
+      <div class="bg-white dark:bg-surface-darkCard rounded-3xl p-5 sm:p-6 shadow-soft border border-slate-200/60 dark:border-slate-800">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+
+          <!-- Right Info Column -->
+          <div class="space-y-2.5 flex-1">
+            <!-- Date Selector Pill -->
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex items-center gap-1 bg-surface-light dark:bg-slate-800/80 px-2 py-1 rounded-2xl border border-slate-200/70 dark:border-slate-700">
+                <button onclick="shiftSelectedDate(-1)" title="اليوم السابق" class="w-8 h-8 rounded-xl hover:bg-white dark:hover:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <span id="selected-date-label" class="px-2 text-xs sm:text-sm font-bold text-brand-800 dark:text-brand-200">الأحد 29 نوفمبر 2026</span>
+                <button id="btn-next-day" onclick="shiftSelectedDate(1)" title="اليوم التالي" class="w-8 h-8 rounded-xl hover:bg-white dark:hover:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 transition-colors disabled:opacity-30">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+              </div>
+              <button id="btn-jump-today" onclick="jumpToToday()" class="hidden text-xs font-bold px-3 py-1.5 rounded-xl bg-brand-100 text-brand-800 dark:bg-brand-900/60 dark:text-brand-200 hover:bg-brand-200 transition-colors">
+                العودة لليوم
+              </button>
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                حفظ خاص لك وحدك
+              </span>
+            </div>
+
+            <!-- Greeting -->
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+                أهلاً <span id="hero-user-name" class="text-brand-700 dark:text-brand-300 cursor-pointer hover:underline" onclick="openSettingsModal()">صاحب المِشكاة</span>
+              </h1>
+              <p id="hero-motivation" class="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-1 font-medium">
+                ابدأ من جديد، النية تكفي — فاضل 19 بند اليوم.
+              </p>
+            </div>
+
+            <!-- Quick Stats Pills -->
+            <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-bold">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-800 dark:text-brand-200">
+                ✨ <span id="hero-week-points" class="font-num">0</span> نقطة الأسبوع
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gold-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300">
+                🔥 <span id="hero-streak" class="font-num">0</span> أيام متتالية
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                ✅ بنود اليوم: <span id="hero-items-count" class="font-num">0 من 19</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Left Circular Progress Gauge -->
+          <div class="flex items-center justify-between md:justify-end gap-4 pt-3 md:pt-0 border-t md:border-t-0 border-slate-100 dark:border-slate-800">
+            <div class="text-right md:text-left">
+              <p class="text-xs font-semibold text-slate-400">نقاط اليوم</p>
+              <p class="text-lg font-extrabold text-brand-800 dark:text-brand-200 font-num">
+                <span id="hero-day-points">0</span>
+                <span class="text-xs font-semibold text-slate-400">من <span id="hero-day-max">42</span> نقطة</span>
+              </p>
+              <p id="hero-weekly-bonus" class="text-[11px] font-bold text-gold-500 hidden">+0 نقاط أسبوعية إضافية</p>
+            </div>
+            <div class="relative w-24 h-24 shrink-0">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="9" fill="none" class="text-slate-100 dark:text-slate-800"/>
+                <circle id="hero-progress-ring" cx="50" cy="50" r="42" stroke="currentColor" stroke-width="9" fill="none"
+                        stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89"
+                        class="text-brand-600 dark:text-brand-400 transition-all duration-500 ease-out"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="hero-percent" class="text-xl font-extrabold text-brand-900 dark:text-white font-num">0%</span>
+                <span id="hero-day-badge" class="text-[10px] font-bold text-slate-400">اليوم</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Your Week Strip (أسبوعك) -->
+      <div class="bg-white dark:bg-surface-darkCard rounded-3xl p-4 sm:p-5 shadow-soft border border-slate-200/60 dark:border-slate-800">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span>
+            <h2 class="text-sm font-extrabold text-slate-800 dark:text-white">أسبوعك</h2>
+          </div>
+          <span class="text-xs text-slate-400 font-medium">اضغط على أي يوم للمتابعة أو التعديل</span>
+        </div>
+        <div id="week-strip-container" class="grid grid-cols-7 gap-1.5 sm:gap-2.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Two-Column Insights: Personal Note & Daily Tip -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Personal Intention / Private Note (Replaces third-party admin messages) -->
+        <div class="bg-white dark:bg-surface-darkCard rounded-3xl p-4 sm:p-5 shadow-soft border border-slate-200/60 dark:border-slate-800 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-gold-400"></span>
+              <h3 class="text-sm font-extrabold text-slate-800 dark:text-white">نيّتي ورسالتي لنفسي</h3>
+            </div>
+            <span id="note-saved-badge" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 opacity-0 transition-opacity">تم الحفظ ✓</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="daily-note-input" type="text" placeholder="اكتب نيّة اليوم أو خاطرة سريعة تحفظها لنفسك..."
+                   class="w-full text-sm bg-surface-light dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 focus:outline-none focus:border-brand-500 transition-colors" />
+            <button onclick="saveDailyNote()" class="shrink-0 px-4 py-2.5 rounded-2xl bg-brand-800 hover:bg-brand-700 text-white text-xs font-bold transition-colors shadow-sm">
+              حفظ
+            </button>
+          </div>
+        </div>
+
+        <!-- Daily Tip Card -->
+        <div class="bg-gradient-to-l from-brand-50 to-white dark:from-brand-900/40 dark:to-surface-darkCard rounded-3xl p-4 sm:p-5 shadow-soft border border-brand-100 dark:border-brand-800/50 flex flex-col justify-between gap-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-600"></span>
+              <h3 class="text-sm font-extrabold text-brand-900 dark:text-brand-100">نصيحة اليوم</h3>
+            </div>
+            <button onclick="openTipsModal()" class="text-xs font-bold text-brand-700 dark:text-brand-300 hover:underline">
+              شوف كل النصائح ←
+            </button>
+          </div>
+          <p id="daily-tip-text" class="text-sm text-slate-700 dark:text-slate-200 font-medium leading-relaxed">
+            الصلاة على وقتها أول ما يحاسب عليه العبد، وبكيرها نور وبركة في يومك كله.
+          </p>
+        </div>
+      </div>
+
+      <!-- Today's Logging Header + Add Habit Button + Category Filters -->
+      <div class="space-y-3 pt-1">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 id="checklist-heading" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">تسجيل اليوم</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">اضغط على أي بند لتسجيله، أو أضف أي ذكر أو عبادة خاصة بك.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="openHabitModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-brand-800 hover:bg-brand-700 active:scale-95 text-white text-sm font-bold shadow-pill transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              إضافة عبادة / ذكر
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Grouped Worship Checklist -->
+      <div id="checklist-container" class="space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+
+    </section>
+
+    <!-- =======================================================
+         VIEW 2: REPORTS (تقاريري)
+         ======================================================= -->
+    <section id="view-reports" class="hidden animate-view space-y-5">
+
+      <!-- Page Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">تقاريري</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400 font-medium mt-1">
+            تقرير يومي وأسبوعي وشهري — تقدر تطبعه أو تحفظه PDF أو CSV.
+          </p>
+        </div>
+
+        <!-- Report Mode Switcher & Export Buttons -->
+        <div class="no-print flex flex-wrap items-center gap-2.5">
+          <!-- Mode Pills -->
+          <div class="inline-flex items-center bg-slate-200/70 dark:bg-slate-800 p-1 rounded-2xl">
+            <button id="rep-tab-daily" onclick="setReportMode('daily')" class="rep-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">يومي</button>
+            <button id="rep-tab-weekly" onclick="setReportMode('weekly')" class="rep-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">أسبوعي</button>
+            <button id="rep-tab-monthly" onclick="setReportMode('monthly')" class="rep-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">شهري</button>
+          </div>
+
+          <button onclick="printReport()" class="px-4 py-2.5 rounded-2xl bg-white dark:bg-surface-darkCard border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:border-brand-400 shadow-sm transition-colors">
+            طباعة / PDF
+          </button>
+          <button onclick="downloadCSV()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-brand-800 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-pill transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            تحميل CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Period Navigation -->
+      <div class="no-print flex items-center justify-between bg-white dark:bg-surface-darkCard rounded-2xl px-4 py-2.5 border border-slate-200/70 dark:border-slate-800 shadow-sm">
+        <button onclick="shiftReportOffset(-1)" class="inline-flex items-center gap-1 text-xs font-bold text-brand-700 dark:text-brand-300 hover:bg-brand-50 dark:hover:bg-brand-900/40 px-3 py-1.5 rounded-xl transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          الفترة السابقة
+        </button>
+        <span id="report-period-nav-label" class="text-xs font-bold text-slate-500 dark:text-slate-400">الفترة الحالية</span>
+        <button id="btn-report-next" onclick="shiftReportOffset(1)" class="inline-flex items-center gap-1 text-xs font-bold text-brand-700 dark:text-brand-300 hover:bg-brand-50 dark:hover:bg-brand-900/40 px-3 py-1.5 rounded-xl transition-colors disabled:opacity-30">
+          الفترة التالية
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+      </div>
+
+      <!-- Main Report Card (Matches IMG_5384 & IMG_5386) -->
+      <div class="print-card bg-white dark:bg-surface-darkCard rounded-3xl p-5 sm:p-7 shadow-soft border border-slate-200/60 dark:border-slate-800 space-y-6">
+
+        <!-- Card Top Summary -->
+        <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <p id="report-type-label" class="text-xs font-bold text-slate-400">تقرير أسبوعي</p>
+            <h2 id="report-date-range" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">—</h2>
+          </div>
+          <div class="text-left">
+            <p id="report-total-points" class="text-3xl font-extrabold text-brand-800 dark:text-brand-300 font-num leading-none">0</p>
+            <p id="report-points-caption" class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">نقاط الأسبوع</p>
+            <p id="report-logged-days" class="text-xs font-bold text-slate-600 dark:text-slate-300 mt-0.5">أيام التسجيل: 0</p>
+          </div>
+        </div>
+
+        <!-- Responsive SVG Chart Container -->
+        <div class="relative">
+          <div id="report-chart-container" class="w-full overflow-x-auto">
+            <!-- Dynamic SVG Chart -->
+          </div>
+        </div>
+
+        <!-- Category Breakdown Bars -->
+        <div class="space-y-3 pt-2">
+          <h3 class="text-sm font-extrabold text-slate-800 dark:text-white flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+            تفصيل الأقسام
+          </h3>
+          <div id="report-categories-container" class="space-y-3.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Daily Checklist Details (Shown in Daily Report mode) -->
+        <div id="report-daily-details" class="hidden pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+          <h3 class="text-sm font-extrabold text-slate-800 dark:text-white">البنود المنجزة في هذا اليوم</h3>
+          <div id="report-daily-list" class="flex flex-wrap gap-2"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VIEW 3: PROFILE & 30-DAY JOURNEY (بروفايلي)
+         ======================================================= -->
+    <section id="view-profile" class="hidden animate-view space-y-5">
+
+      <!-- Profile Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 id="profile-user-name" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">صاحب المِشكاة</h1>
+            <span class="text-2xl">🌿</span>
+          </div>
+          <p id="profile-journey-meta" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-1">
+            رحلتك بدأت — 1 يوم في المتابعة
+          </p>
+        </div>
+
+        <div class="no-print flex flex-wrap items-center gap-2">
+          <button onclick="openSettingsModal()" class="px-4 py-2.5 rounded-2xl bg-white dark:bg-surface-darkCard border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:border-brand-400 shadow-sm transition-colors">
+            ⚙️ الإعدادات والنسخ الاحتياطي
+          </button>
+          <button onclick="downloadCSV()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-brand-800 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-pill transition-colors">
+            📄 تحميل التقرير
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards Grid (Matches IMG_5388) -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white dark:bg-surface-darkCard rounded-3xl p-4 sm:p-5 shadow-soft border border-slate-200/60 dark:border-slate-800">
+          <p class="text-xs font-bold text-slate-400">إجمالي النقاط</p>
+          <p id="kpi-total-points" class="text-3xl font-extrabold text-brand-700 dark:text-brand-300 font-num mt-2">0</p>
+          <p class="text-[11px] text-slate-400 font-medium mt-1">من بداية الرحلة</p>
+        </div>
+        <div class="bg-white dark:bg-surface-darkCard rounded-3xl p-4 sm:p-5 shadow-soft border border-slate-200/60 dark:border-slate-800">
+          <p class="text-xs font-bold text-slate-400">أيام التسجيل</p>
+          <p id="kpi-logged-days" class="text-3xl font-extrabold text-slate-900 dark:text-white font-num mt-2">0</p>
+          <p id="kpi-logged-sub" class="text-[11px] text-slate-400 font-medium mt-1">من آخر 30 يوم</p>
+        </div>
+        <div class="bg-white dark:bg-surface-darkCard rounded-3xl p-4 sm:p-5 shadow-soft border border-slate-200/60 dark:border-slate-800">
+          <p class="text-xs font-bold text-slate-400">أطول سلسلة</p>
+          <p id="kpi-longest-streak" class="text-3xl font-extrabold text-slate-900 dark:text-white font-num mt-2">0</p>
+          <p id="kpi-current-streak-sub" class="text-[11px] text-slate-400 font-medium mt-1">حالياً 0 يوم</p>
+        </div>
+        <div class="bg-white dark:bg-surface-darkCard rounded-3xl p-4 sm:p-5 shadow-soft border border-slate-200/60 dark:border-slate-800">
+          <p class="text-xs font-bold text-slate-400">متوسط الالتزام</p>
+          <p id="kpi-avg-rate" class="text-3xl font-extrabold text-slate-900 dark:text-white font-num mt-2">0%</p>
+          <p class="text-[11px] text-slate-400 font-medium mt-1">خلال آخر 30 يوم</p>
+        </div>
+      </div>
+
+      <!-- Last 30 Days Chart Card -->
+      <div class="bg-white dark:bg-surface-darkCard rounded-3xl p-5 sm:p-6 shadow-soft border border-slate-200/60 dark:border-slate-800 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">آخر 30 يوم</h2>
+          <span id="profile-30d-max-label" class="text-xs font-bold text-slate-400">النقاط كل يوم من 42</span>
+        </div>
+        <div id="profile-30d-chart" class="w-full overflow-x-auto">
+          <!-- Dynamic 30-day SVG Area Chart -->
+        </div>
+      </div>
+
+      <!-- Categories Across Cycle & Top Habits Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Categories - Full 30 Days -->
+        <div class="bg-white dark:bg-surface-darkCard rounded-3xl p-5 sm:p-6 shadow-soft border border-slate-200/60 dark:border-slate-800 space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-600"></span>
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">الأقسام — خلال 30 يوم</h2>
+          </div>
+          <div id="profile-categories-container" class="space-y-3.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Most Consistent Habits -->
+        <div class="bg-white dark:bg-surface-darkCard rounded-3xl p-5 sm:p-6 shadow-soft border border-slate-200/60 dark:border-slate-800 space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-600"></span>
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">أكثر بنود بتعملها</h2>
+          </div>
+          <div id="profile-top-habits" class="divide-y divide-slate-100 dark:divide-slate-800">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily History Log (سجل الأيام - 30+ days) -->
+      <div class="bg-white dark:bg-surface-darkCard rounded-3xl p-5 sm:p-6 shadow-soft border border-slate-200/60 dark:border-slate-800 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">سجل الأيام</h2>
+            <p class="text-xs text-slate-400 font-medium">اضغط على أي يوم لتفاصيله أو لتعديل بنوده</p>
+          </div>
+          <span id="history-range-badge" class="text-xs font-bold px-3 py-1 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300">آخر 30 يوم</span>
+        </div>
+
+        <div id="profile-days-log" class="divide-y divide-slate-100 dark:divide-slate-800">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="pt-2 text-center">
+          <button id="btn-toggle-all-days" onclick="toggleHistoryLength()" class="px-5 py-2.5 rounded-2xl bg-surface-light dark:bg-slate-800 hover:bg-brand-50 dark:hover:bg-brand-900/40 text-xs font-bold text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 transition-colors">
+            عرض كل الأيام (30)
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL 1: ADD / EDIT CUSTOM HABIT (إضافة أو تعديل عبادة/ذكر)
+       ========================================================= -->
+  <div id="habit-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white dark:bg-surface-darkCard w-full max-w-lg rounded-3xl p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700 max-h-[92vh] overflow-y-auto animate-view">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <h3 id="habit-modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white">إضافة عبادة أو ذكر جديد</h3>
+        <button onclick="closeHabitModal()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 hover:text-slate-800 dark:hover:text-white">✕</button>
+      </div>
+
+      <form id="habit-form" onsubmit="saveHabitForm(event)" class="space-y-4 mt-4">
+        <input type="hidden" id="habit-edit-id" value="" />
+
+        <!-- Title -->
+        <div>
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">اسم العبادة أو الذكر *</label>
+          <input id="habit-title-input" type="text" required placeholder="مثال: قراءة سورة الملك، التسبيح 100 مرة، صلاة التسابيح..."
+                 class="w-full rounded-2xl bg-surface-light dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-3 text-sm font-medium focus:outline-none focus:border-brand-500" />
+        </div>
+
+        <!-- Category & Custom Category -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">القسم *</label>
+            <select id="habit-category-select" onchange="toggleCustomCategoryInput()"
+                    class="w-full rounded-2xl bg-surface-light dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-3 text-sm font-bold focus:outline-none focus:border-brand-500">
+              <!-- Options populated dynamically -->
+            </select>
+          </div>
+          <div id="custom-cat-wrapper" class="hidden">
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">اسم القسم الجديد *</label>
+            <input id="habit-custom-category" type="text" placeholder="مثال: بر الوالدين، علم شرعي..."
+                   class="w-full rounded-2xl bg-surface-light dark:bg-slate-800 border border-brand-400 px-3.5 py-3 text-sm font-medium focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">الهدف / الوصف</label>
+            <input id="habit-target-input" type="text" placeholder="مثال: 100 مرة، 2 ركعة، صفحة"
+                   class="w-full rounded-2xl bg-surface-light dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-3 text-sm font-medium focus:outline-none focus:border-brand-500" />
+          </div>
+        </div>
+
+        <!-- Frequency, Points & Counter Target -->
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">التكرار</label>
+            <select id="habit-freq-select" class="w-full rounded-2xl bg-surface-light dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-3 text-sm font-bold focus:outline-none focus:border-brand-500">
+              <option value="daily">يومي</option>
+              <option value="weekly">أسبوعي</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">النقاط (1-10)</label>
+            <input id="habit-points-input" type="number" min="1" max="10" value="2" required
+                   class="w-full rounded-2xl bg-surface-light dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-3 text-sm font-bold font-num focus:outline-none focus:border-brand-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">عداد مسبحة؟</label>
+            <input id="habit-tasbih-input" type="number" min="0" max="1000" placeholder="مثلاً 100"
+                   class="w-full rounded-2xl bg-surface-light dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-3 text-sm font-bold font-num focus:outline-none focus:border-brand-500" />
+          </div>
+        </div>
+
+        <!-- Icon Picker -->
+        <div>
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">الأيقونة</label>
+          <div id="icon-picker" class="flex flex-wrap gap-2">
+            <!-- Populated dynamically -->
+          </div>
+          <input type="hidden" id="habit-icon-input" value="✨" />
+        </div>
+
+        <!-- Inline Delete Confirmation (Edit Mode Only) -->
+        <div id="habit-delete-section" class="hidden pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div id="habit-delete-init" class="flex items-center justify-between">
+            <span class="text-xs text-slate-400">يمكنك حذف هذا البند إذا لم تعد تحتاجه</span>
+            <button type="button" onclick="showDeleteConfirm(true)" class="text-xs font-bold text-rose-600 hover:underline px-2 py-1">حذف البند</button>
+          </div>
+          <div id="habit-delete-confirm" class="hidden items-center justify-between bg-rose-50 dark:bg-rose-950/50 p-3 rounded-2xl border border-rose-200 dark:border-rose-900">
+            <span class="text-xs font-bold text-rose-700 dark:text-rose-300">متأكد من حذف هذا البند نهائياً؟</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="showDeleteConfirm(false)" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300">تراجع</button>
+              <button type="button" onclick="confirmDeleteHabit()" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold">نعم، احذف</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Buttons -->
+        <div class="flex items-center gap-2.5 pt-2">
+          <button type="submit" class="flex-1 py-3 rounded-2xl bg-brand-800 hover:bg-brand-700 text-white text-sm font-bold shadow-pill transition-colors">
+            حفظ البند
+          </button>
+          <button type="button" onclick="closeHabitModal()" class="px-5 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+            إلغاء
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: QUICK TASBIH COUNTER (المسبحة السريعة)
+       ========================================================= -->
+  <div id="tasbih-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white dark:bg-surface-darkCard w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-700 text-center space-y-5 animate-view">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300">مسبحة مِشكاة</span>
+        <button onclick="closeTasbihModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500">✕</button>
+      </div>
+      <div>
+        <h3 id="tasbih-title" class="text-xl font-extrabold text-slate-900 dark:text-white">الاستغفار</h3>
+        <p id="tasbih-target-text" class="text-xs text-slate-400 font-semibold mt-1">الهدف: 100 مرة</p>
+      </div>
+
+      <!-- Interactive Tap Circle -->
+      <div class="flex justify-center">
+        <button id="tasbih-tap-btn" onclick="incrementTasbih()" class="relative w-44 h-44 rounded-full bg-gradient-to-br from-brand-700 to-brand-900 active:scale-95 text-white shadow-xl flex flex-col items-center justify-center transition-transform select-none">
+          <span id="tasbih-count" class="text-5xl font-extrabold font-num">0</span>
+          <span class="text-xs text-brand-200 mt-1 font-semibold">اضغط للعد</span>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-center gap-3">
+        <button onclick="resetTasbih()" class="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300">تصفير</button>
+        <button onclick="completeFromTasbih()" class="flex-1 py-2.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm">
+          إتمام وتسجيل البند ✓
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: ALL TIPS (كل النصائح)
+       ========================================================= -->
+  <div id="tips-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white dark:bg-surface-darkCard w-full max-w-lg rounded-3xl p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700 max-h-[85vh] flex flex-col animate-view">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">🌿 إشراقات ونصائح للثبات</h3>
+        <button onclick="closeTipsModal()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500">✕</button>
+      </div>
+      <div id="tips-list" class="overflow-y-auto space-y-3 mt-4 pl-1">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: SETTINGS, PRIVACY & JSON BACKUP
+       ========================================================= -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white dark:bg-surface-darkCard w-full max-w-md rounded-3xl p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700 max-h-[90vh] overflow-y-auto space-y-5 animate-view">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">الإعدادات والخصوصية</h3>
+        <button onclick="closeSettingsModal()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500">✕</button>
+      </div>
+
+      <!-- Privacy Guarantee Box -->
+      <div class="p-3.5 rounded-2xl bg-brand-50 dark:bg-brand-900/30 border border-brand-200/70 dark:border-brand-800/60 text-xs text-brand-900 dark:text-brand-100 leading-relaxed">
+        <p class="font-extrabold mb-1">🔒 خصوصية كاملة بدون رقم تعريفي</p>
+        <p class="opacity-90">سجلّك هنا خاص بك وحدك ولا يوجد أي مشرف أو طرف ثالث يطلع على عباداتك. يمكنك أيضاً تصدير نسخة احتياطية كاملة لملفك في أي وقت.</p>
+      </div>
+
+      <!-- Profile Name & Start Date -->
+      <form onsubmit="saveProfileSettings(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">الاسم الظاهر في الموقع</label>
+          <input id="settings-name-input" type="text" required placeholder="اكتب اسمك أو كنيتك..."
+                 class="w-full rounded-2xl bg-surface-light dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-3 text-sm font-bold focus:outline-none focus:border-brand-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">تاريخ بداية رحلتك</label>
+          <input id="settings-start-date" type="date" required
+                 class="w-full rounded-2xl bg-surface-light dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-3 text-sm font-bold font-num focus:outline-none focus:border-brand-500" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-brand-800 hover:bg-brand-700 text-white text-sm font-bold shadow-pill transition-colors">
+          حفظ التغييرات
+        </button>
+      </form>
+
+      <!-- Backup & Restore -->
+      <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+        <p class="text-xs font-extrabold text-slate-700 dark:text-slate-200">النسخ الاحتياطي الشخصي (ملف JSON)</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="exportBackupJSON()" class="py-2.5 px-3 rounded-2xl bg-surface-light dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-brand-400">
+            ⬇️ حفظ نسخة احتياطية
+          </button>
+          <label class="cursor-pointer py-2.5 px-3 rounded-2xl bg-surface-light dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-brand-400 text-center">
+            ⬆️ استعادة نسخة
+            <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Account Password / Lock Management -->
+      <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-extrabold text-slate-700 dark:text-slate-200">🔐 قفل الحساب بكلمة سر (اختياري)</p>
+          <span id="settings-pass-status" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">بدون قفل</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="settings-new-pass" type="password" placeholder="أدخل كلمة سر أو رمز جديد..."
+                 class="flex-1 rounded-2xl bg-surface-light dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-xs font-bold focus:outline-none focus:border-brand-500" />
+          <button type="button" onclick="saveAccountPassword()" class="shrink-0 px-3.5 py-2.5 rounded-2xl bg-brand-700 hover:bg-brand-600 text-white text-xs font-bold transition-colors">
+            حفظ القفل
+          </button>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <button id="btn-remove-pass" type="button" onclick="removeAccountPassword()" class="hidden text-xs font-bold text-rose-600 hover:underline">
+            إزالة كلمة السر
+          </button>
+          <button type="button" onclick="closeSettingsModal(); lockOrLogoutAccount();" class="text-xs font-bold text-brand-700 dark:text-brand-300 hover:underline mr-auto">
+            تبديل الحساب أو إنشاء حساب آخر ←
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 5: FULL COMPLETION CELEBRATION (مبارك وتقبّل الله)
+       ========================================================= -->
+  <div id="celebration-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="relative bg-white dark:bg-surface-darkCard w-full max-w-md rounded-3xl p-6 sm:p-7 shadow-2xl border border-gold-400/50 text-center space-y-5 overflow-hidden animate-view">
+      <!-- Decorative top light glow -->
+      <div class="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-40 rounded-full bg-gold-400/20 blur-2xl"></div>
+
+      <!-- Glowing Mishkat Emblem -->
+      <div class="relative flex justify-center pt-1">
+        <div class="celebration-aura w-20 h-20 rounded-3xl bg-gradient-to-br from-brand-700 via-brand-800 to-brand-900 flex items-center justify-center shadow-xl border-2 border-gold-400/60">
+          <svg viewBox="0 0 40 40" class="w-11 h-11" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 5C14.5 9.5 11 14.5 11 21.5V31.5C11 32.6 11.9 33.5 13 33.5H27C28.1 33.5 29 32.6 29 31.5V21.5C29 14.5 25.5 9.5 20 5Z" stroke="#E6F4F1" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M20 12L22.2 17.3L27.5 19.5L22.2 21.7L20 27L17.8 21.7L12.5 19.5L17.8 17.3L20 12Z" fill="#DFB054"/>
+            <path d="M15 33.5H25" stroke="#DFB054" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Congratulation Message -->
+      <div class="space-y-2 relative">
+        <span id="celebration-badge" class="inline-block text-xs font-extrabold px-3.5 py-1 rounded-full bg-gold-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">
+          ✨ إنجاز يومي كامل
+        </span>
+        <h3 id="celebration-title" class="text-2xl sm:text-3xl font-extrabold text-brand-900 dark:text-white">
+          ألف مبروك! تقبّل الله طاعتك
+        </h3>
+        <p id="celebration-subtitle" class="text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+          ما شاء الله تبارك الله! أتممت جميع عباداتك وأذكارك لهذا اليوم بنور وثبات — نسأل الله أن يكتب لك الأجر مضاعفاً ويديم عليك هذا التوفيق.
+        </p>
+      </div>
+
+      <!-- Celebration Stats Strip -->
+      <div class="grid grid-cols-3 gap-2.5 pt-1">
+        <div class="p-3 rounded-2xl bg-brand-50 dark:bg-brand-900/40 border border-brand-100 dark:border-brand-800/60">
+          <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">نقاط اليوم</p>
+          <p id="celeb-points" class="text-xl font-extrabold text-brand-800 dark:text-brand-200 font-num mt-0.5">42</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-gold-100/80 dark:bg-amber-900/30 border border-amber-200/60 dark:border-amber-800/50">
+          <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">سلسلة الثبات</p>
+          <p id="celeb-streak" class="text-xl font-extrabold text-amber-800 dark:text-amber-300 font-num mt-0.5">1</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-800/50">
+          <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">الإنجاز</p>
+          <p id="celeb-percent" class="text-xl font-extrabold text-emerald-700 dark:text-emerald-300 font-num mt-0.5">100%</p>
+        </div>
+      </div>
+
+      <!-- Close Action -->
+      <button onclick="closeCelebrationModal()" class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-brand-700 to-brand-900 hover:from-brand-600 hover:to-brand-800 active:scale-[0.98] text-white text-sm font-extrabold shadow-pill transition-all">
+        الحمد لله — استمرار 🌿
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 6: SHARE WITH A FRIEND (مشاركة مِشكاة مع صديق)
+       ========================================================= -->
+  <div id="share-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+    <div class="bg-white dark:bg-surface-darkCard w-full max-w-md rounded-3xl p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4 animate-view">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">🤝 مشاركة مِشكاة مع صديق</h3>
+        <button onclick="closeShareModal()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500">✕</button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+        شارك الرابط مع أصدقائك ليتابع كل شخص عباداته وأذكاره في <strong class="text-brand-700 dark:text-brand-300">حساب خاص به على جهازه فقط</strong> — بخصوصية تامة وبدون إيميل أو أي طرف ثالث.
+      </p>
+
+      <!-- Share Message Preview -->
+      <div class="space-y-1.5">
+        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400">رسالة الدعوة الجاهزة:</label>
+        <textarea id="share-message-box" rows="4" readonly
+                  class="w-full rounded-2xl bg-surface-light dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 leading-relaxed focus:outline-none resize-none"></textarea>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center gap-2.5 pt-1">
+        <button onclick="copyShareMessage()" class="w-full sm:flex-1 py-3 rounded-2xl bg-brand-800 hover:bg-brand-700 active:scale-[0.98] text-white text-sm font-bold shadow-pill transition-all">
+          📋 نسخ الرسالة والرابط
+        </button>
+        <button id="btn-native-share" onclick="shareViaNative()" class="hidden w-full sm:w-auto px-5 py-3 rounded-2xl bg-brand-100 dark:bg-brand-900/60 hover:bg-brand-200 text-brand-900 dark:text-brand-100 text-sm font-bold transition-colors">
+          إرسال مباشر ↗
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       AUTH / ACCOUNT GATE OVERLAY (حسابك الخاص بدون إيميل)
+       ========================================================= -->
+  <div id="auth-overlay" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-surface-light/95 dark:bg-surface-dark/95 backdrop-blur-md overflow-y-auto">
+    <div class="w-full max-w-md my-auto bg-white dark:bg-surface-darkCard rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-200/80 dark:border-slate-800 space-y-5 animate-view">
+
+      <!-- Brand Emblem -->
+      <div class="text-center space-y-2.5">
+        <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-brand-700 to-brand-900 flex items-center justify-center shadow-pill">
+          <svg viewBox="0 0 40 40" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 5C14.5 9.5 11 14.5 11 21.5V31.5C11 32.6 11.9 33.5 13 33.5H27C28.1 33.5 29 32.6 29 31.5V21.5C29 14.5 25.5 9.5 20 5Z" stroke="#E6F4F1" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M20 13L21.9 17.6L26.5 19.5L21.9 21.4L20 26L18.1 21.4L13.5 19.5L18.1 17.6L20 13Z" fill="#DFB054"/>
+            <path d="M15 33.5H25" stroke="#DFB054" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-2xl font-extrabold text-brand-900 dark:text-white">أهلاً بك في مِشكاة</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-1">
+            رحلتك اليومية للعبادة والثبات — بخصوصية تامة على جهازك
+          </p>
+        </div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
+          🔒 بدون إيميل ولا طرف ثالث — بياناتك لا يراها أحد غيرك
+        </div>
+      </div>
+
+      <!-- Mode Switch Tabs -->
+      <div id="auth-tabs-bar" class="grid grid-cols-2 gap-1.5 bg-surface-light dark:bg-slate-800/80 p-1.5 rounded-2xl">
+        <button id="auth-tab-login" type="button" onclick="switchAuthTab('login')" class="py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">
+          تسجيل الدخول
+        </button>
+        <button id="auth-tab-register" type="button" onclick="switchAuthTab('register')" class="py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">
+          حساب جديد
+        </button>
+      </div>
+
+      <!-- Inline Error Alert -->
+      <div id="auth-error-box" class="hidden p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs font-bold text-rose-700 dark:text-rose-300 text-center"></div>
+
+      <!-- LOGIN VIEW -->
+      <div id="auth-panel-login" class="hidden space-y-4">
+        <!-- Quick Account Picker on this Device -->
+        <div id="saved-accounts-wrap" class="space-y-2">
+          <p class="text-xs font-bold text-slate-500 dark:text-slate-400">الحسابات المحفوظة على هذا الجهاز:</p>
+          <div id="saved-accounts-list" class="space-y-2 max-h-40 overflow-y-auto pl-0.5"></div>
+        </div>
+
+        <form onsubmit="handleLoginAccount(event)" class="space-y-3 pt-1">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">اسم المستخدم</label>
+            <input id="login-username" type="text" required autocomplete="username" placeholder="اكتب اسم المستخدم..."
+                   class="w-full rounded-2xl bg-surface-light dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-3 text-sm font-bold focus:outline-none focus:border-brand-500" />
+          </div>
+          <div id="login-password-wrap">
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">كلمة السر (اتركها فارغة إن لم تضع قفلاً)</label>
+            <input id="login-password" type="password" autocomplete="current-password" placeholder="••••••••"
+                   class="w-full rounded-2xl bg-surface-light dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-3 text-sm font-bold focus:outline-none focus:border-brand-500" />
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-2xl bg-brand-800 hover:bg-brand-700 active:scale-[0.98] text-white text-sm font-extrabold shadow-pill transition-all">
+            دخول إلى مِشكاتي 🌿
+          </button>
+        </form>
+      </div>
+
+      <!-- REGISTER NEW ACCOUNT VIEW -->
+      <form id="auth-panel-register" onsubmit="handleCreateAccount(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">الاسم الذي تحب أن نناديك به *</label>
+          <input id="reg-display-name" type="text" required placeholder="مثال: محمد، أبو عبدالله، سارة..."
+                 class="w-full rounded-2xl bg-surface-light dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-3 text-sm font-bold focus:outline-none focus:border-brand-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">اسم المستخدم (بسيط بدون إيميل) *</label>
+          <input id="reg-username" type="text" required placeholder="مثال: mohammed أو أي كلمة تختارها"
+                 class="w-full rounded-2xl bg-surface-light dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-3 text-sm font-bold focus:outline-none focus:border-brand-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">كلمة سر لقفل حسابك (اختياري)</label>
+          <input id="reg-password" type="password" placeholder="اختياري — اتركها فارغة للدخول المباشر"
+                 class="w-full rounded-2xl bg-surface-light dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-3 text-sm font-bold focus:outline-none focus:border-brand-500" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-brand-700 to-brand-900 hover:from-brand-600 hover:to-brand-800 active:scale-[0.98] text-white text-sm font-extrabold shadow-pill transition-all">
+          ابدأ رحلتي الآن ✨
+        </button>
+      </form>
+
+      <!-- Quick Skip Option -->
+      <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-center">
+        <button type="button" onclick="skipAuthAsGuest()" class="text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-brand-700 dark:hover:text-brand-300 transition-colors">
+          تخطي الآن والدخول السريع مباشرة ←
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VISUAL EFFECTS LAYER (Sparkles, Floating Points, Confetti)
+       ========================================================= -->
+  <div id="fx-layer" class="pointer-events-none fixed inset-0 z-[65] overflow-hidden"></div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION
+       ========================================================= -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div id="toast-inner" class="px-5 py-3 rounded-2xl bg-brand-900 text-white text-xs sm:text-sm font-bold shadow-xl flex items-center gap-2">
+      <span id="toast-text">تم الحفظ بنجاح</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION LOGIC & PRIVATE PERSISTENCE ENGINE
+       ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      deleteDoc,
+      collection,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* ---------------------------------------------------------
+       1. CONSTANTS, DEFAULTS & ARABIC FORMATTERS
+       --------------------------------------------------------- */
+    const AR_DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    const AR_DAYS_SHORT = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+    const AR_MONTHS = [
+      'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+    ];
+
+    const DEFAULT_CATEGORIES = [
+      'فرض', 'سنن رواتب', 'سنة', 'صيام', 'ذكر', 'قرآن', 'دعاء', 'صدقة'
+    ];
+
+    const AVAILABLE_ICONS = [
+      '🕌', '🌅', '☀️', '🌇', '🌙', '✨', '🤲', '📿',
+      '📖', '🌿', '💧', '🕊️', '❤️', '🕰️', '⭐', '💎'
+    ];
+
+    const DAILY_TIPS = [
+      'الصلاة على وقتها أول ما يحاسب عليه العبد، وبكيرها نور وبركة في يومك كله.',
+      'أحب الأعمال إلى الله أدومها وإن قلّ — خطوة صغيرة ثابتة كل يوم خير من اندفاع ينقطع.',
+      'اجعل أذكار الصباح والمساء درعك اليومي؛ دقائق معدودة تحفظ قلبك ويومك.',
+      'ابدأ من جديد مهما تعثرت، فالعبرة بصدق النية والرجوع السريع دون يأس.',
+      'سنة الفجر ركعتان خير من الدنيا وما فيها، حافظ عليهما تكن لك مفتاح خير طوال اليوم.',
+      'القرآن لا يُزاحم، اجعل لوردك وقتاً مقدساً ولو كان يسيراً فتذوق حلاوته.',
+      'الاستغفار يفتح الأقفال ويشرح الصدر، استثمر أوقات الانتظار والمشي في الذكر.',
+      'قيام الليل ولو بركعتين ووتر قبل النوم يكتب لك به شرف المؤمن وسكينة الروح.',
+      'الصدقة الخفية تطفئ غضب الرب وتطرح البركة في الرزق والوقت، ولو بشيء يسير.',
+      'تذكّر أن هذا الجدول وسيلة تعينك على القرب من الله وليس اختباراً للكمال.'
+    ];
+
+    // Exact 19 default worship items matching the user's shared plan
+    const DEFAULT_HABITS = [
+      { id: 'h_fard_salat', title: 'الصلاة على وقتها', category: 'فرض', target: '5 صلوات', frequency: 'daily', points: 5, icon: '🕌', tasbihTarget: 0, order: 1 },
+      { id: 'h_sunnah_fajr', title: 'سنة الفجر (ركعتان)', category: 'سنن رواتب', target: '2 ركعة', frequency: 'daily', points: 2, icon: '🌅', tasbihTarget: 0, order: 2 },
+      { id: 'h_sunnah_dhuhr_pre', title: 'سنة الظهر القبلية (ركعتان)', category: 'سنن رواتب', target: '2 ركعة', frequency: 'daily', points: 2, icon: '☀️', tasbihTarget: 0, order: 3 },
+      { id: 'h_sunnah_dhuhr_post', title: 'سنة الظهر البعدية (ركعتان)', category: 'سنن رواتب', target: '2 ركعة', frequency: 'daily', points: 2, icon: '☀️', tasbihTarget: 0, order: 4 },
+      { id: 'h_sunnah_maghrib', title: 'سنة المغرب (ركعتان)', category: 'سنن رواتب', target: '2 ركعة', frequency: 'daily', points: 2, icon: '🌇', tasbihTarget: 0, order: 5 },
+      { id: 'h_sunnah_isha', title: 'سنة العشاء (ركعتان)', category: 'سنن رواتب', target: '2 ركعة', frequency: 'daily', points: 2, icon: '🌙', tasbihTarget: 0, order: 6 },
+      { id: 'h_duha', title: 'صلاة الضحى', category: 'سنة', target: '2 ركعة', frequency: 'daily', points: 2, icon: '🌤️', tasbihTarget: 0, order: 7 },
+      { id: 'h_qiyam', title: 'قيام الليل والوتر', category: 'سنة', target: '1 قيام', frequency: 'daily', points: 4, icon: '🌌', tasbihTarget: 0, order: 8 },
+      { id: 'h_fasting', title: 'صيام الاثنين أو الخميس', category: 'صيام', target: '1 يوم - أسبوعي', frequency: 'weekly', points: 5, icon: '🌙', tasbihTarget: 0, order: 9 },
+      { id: 'h_adhkar_morning', title: 'أذكار الصباح', category: 'ذكر', target: '1 مرة', frequency: 'daily', points: 2, icon: '🌿', tasbihTarget: 0, order: 10 },
+      { id: 'h_adhkar_evening', title: 'أذكار المساء', category: 'ذكر', target: '1 مرة', frequency: 'daily', points: 2, icon: '🌆', tasbihTarget: 0, order: 11 },
+      { id: 'h_adhkar_sleep', title: 'أذكار النوم', category: 'ذكر', target: '1 مرة', frequency: 'daily', points: 1, icon: '✨', tasbihTarget: 0, order: 12 },
+      { id: 'h_adhkar_wake', title: 'أذكار الاستيقاظ', category: 'ذكر', target: '1 مرة', frequency: 'daily', points: 1, icon: '🌅', tasbihTarget: 0, order: 13 },
+      { id: 'h_salawat', title: 'الصلاة على النبي (100)', category: 'ذكر', target: '100 مرة', frequency: 'daily', points: 3, icon: '📿', tasbihTarget: 100, order: 14 },
+      { id: 'h_istighfar', title: 'الاستغفار (100)', category: 'ذكر', target: '100 مرة', frequency: 'daily', points: 3, icon: '📿', tasbihTarget: 100, order: 15 },
+      { id: 'h_baqiyat', title: 'الباقيات الصالحات (100)', category: 'ذكر', target: '100 مرة', frequency: 'daily', points: 3, icon: '📿', tasbihTarget: 100, order: 16 },
+      { id: 'h_quran', title: 'ورد القرآن (حزب)', category: 'قرآن', target: '1 حزب', frequency: 'daily', points: 4, icon: '📖', tasbihTarget: 0, order: 17 },
+      { id: 'h_dua', title: 'ورد الدعاء', category: 'دعاء', target: '1 مرة', frequency: 'daily', points: 2, icon: '🤲', tasbihTarget: 0, order: 18 },
+      { id: 'h_sadaqah', title: 'صدقة أسبوعية', category: 'صدقة', target: '1 مرة - أسبوعي', frequency: 'weekly', points: 4, icon: '❤️', tasbihTarget: 0, order: 19 }
+    ];
+
+    /* ---------------------------------------------------------
+       2. DATE HELPER FUNCTIONS (Local Safe YYYY-MM-DD)
+       --------------------------------------------------------- */
+    function toDateKey(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function fromDateKey(key) {
+      const [y, m, d] = key.split('-').map(Number);
+      return new Date(y, m - 1, d, 12, 0, 0);
+    }
+
+    function addDays(dateKey, delta) {
+      const d = fromDateKey(dateKey);
+      d.setDate(d.getDate() + delta);
+      return toDateKey(d);
+    }
+
+    function getTodayKey() {
+      return toDateKey(new Date());
+    }
+
+    function formatArabicFullDate(dateKey) {
+      const d = fromDateKey(dateKey);
+      return `${AR_DAYS[d.getDay()]} ${d.getDate()} ${AR_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function formatArabicDayMonth(dateKey) {
+      const d = fromDateKey(dateKey);
+      return `${d.getDate()} ${AR_MONTHS[d.getMonth()]}`;
+    }
+
+    function formatShortNumericDate(dateKey) {
+      const d = fromDateKey(dateKey);
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      return `${dd}/${mm}`;
+    }
+
+    // Week starts on Saturday (سبت) to Friday (جمعة) as shown in reference
+    function getSaturdayOfWeek(dateKey) {
+      const d = fromDateKey(dateKey);
+      const dayOfWeek = d.getDay(); // 0=Sun ... 6=Sat
+      const diffToSat = (dayOfWeek + 1) % 7; // Sat->0, Sun->1, ..., Fri->6
+      d.setDate(d.getDate() - diffToSat);
+      return toDateKey(d);
+    }
+
+    function getDateRangeArray(startKey, count) {
+      const arr = [];
+      for (let i = 0; i < count; i++) {
+        arr.push(addDays(startKey, i));
+      }
+      return arr;
+    }
+
+    function daysBetween(startKey, endKey) {
+      const s = fromDateKey(startKey);
+      const e = fromDateKey(endKey);
+      return Math.max(1, Math.floor((e - s) / (1000 * 60 * 60 * 24)) + 1);
+    }
+
+    /* ---------------------------------------------------------
+       3. APPLICATION STATE
+       --------------------------------------------------------- */
+    const state = {
+      activeTab: 'home',
+      selectedDate: getTodayKey(),
+      activeCategoryFilter: 'الكل',
+      reportMode: 'weekly', // 'daily' | 'weekly' | 'monthly'
+      reportOffset: 0,      // 0 = current period, -1 = previous, etc.
+      historyExpanded: false,
+      expandedDayKey: null,
+
+      profile: {
+        name: 'صاحب المِشكاة',
+        startDate: addDays(getTodayKey(), -29), // Default 30-day window ready immediately
+        customCategories: []
+      },
+
+      habits: DEFAULT_HABITS.map(h => ({ ...h })),
+      logs: {}, // { 'YYYY-MM-DD': { date, completedIds: [], note: '' } }
+
+      // Active tasbih state
+      tasbih: { habitId: null, count: 0, target: 100 },
+
+      // Audio & Celebration preferences
+      soundEnabled: true,
+      celebratedMilestones: new Set(),
+
+      // Multi-account Private On-Device Vault state
+      accounts: [],
+      activeAccountId: null,
+      authTab: 'register',
+
+      // Backend sync state
+      cloudEnabled: false,
+      user: null,
+      db: null,
+      appId: typeof __app_id !== 'undefined' ? __app_id : 'mishkat-worship-app',
+      habitsInitializedFromCloud: false
+    };
+
+    /* ---------------------------------------------------------
+       3.5 PRIVATE ON-DEVICE VAULT (IndexedDB — 100% Private)
+       --------------------------------------------------------- */
+    const vaultDB = {
+      dbPromise: null,
+      open() {
+        if (this.dbPromise) return this.dbPromise;
+        this.dbPromise = new Promise((resolve) => {
+          if (!window.indexedDB) {
+            resolve(null);
+            return;
+          }
+          try {
+            const req = indexedDB.open('MishkatPrivateVault_v1', 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains('kv')) {
+                db.createObjectStore('kv');
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch (e) {
+            resolve(null);
+          }
+        });
+        return this.dbPromise;
+      },
+      async get(key) {
+        const db = await this.open();
+        if (!db) return null;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction('kv', 'readonly');
+            const req = tx.objectStore('kv').get(key);
+            req.onsuccess = () => resolve(req.result ?? null);
+            req.onerror = () => resolve(null);
+          } catch (e) {
+            resolve(null);
+          }
+        });
+      },
+      async set(key, value) {
+        const db = await this.open();
+        if (!db) return;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction('kv', 'readwrite');
+            tx.objectStore('kv').put(value, key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (e) {
+            resolve();
+          }
+        });
+      }
+    };
+
+    async function hashSecret(secret) {
+      const clean = String(secret || '').trim();
+      if (!clean) return '';
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const data = new TextEncoder().encode('mishkat_vault_v1::' + clean);
+          const digest = await crypto.subtle.digest('SHA-256', data);
+          return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (e) { /* Fallback for local file:// preview */ }
+      let h = 5381;
+      const s = 'mishkat_vault_v1::' + clean;
+      for (let i = 0; i < s.length; i++) {
+        h = ((h << 5) + h) ^ s.charCodeAt(i);
+      }
+      return 'fb_' + (h >>> 0).toString(16);
+    }
+
+    async function saveActiveAccountToVault() {
+      if (!state.activeAccountId) return;
+      // Keep displayName synced in accounts index
+      const acc = state.accounts.find(a => a.id === state.activeAccountId);
+      if (acc && acc.displayName !== state.profile.name) {
+        acc.displayName = state.profile.name;
+        await vaultDB.set('accounts_index', state.accounts);
+      }
+      await vaultDB.set(`account_data_${state.activeAccountId}`, {
+        profile: state.profile,
+        habits: state.habits,
+        logs: state.logs,
+        updatedAt: new Date().toISOString()
+      });
+    }
+
+    async function loadAccountIntoState(accountId) {
+      const acc = state.accounts.find(a => a.id === accountId);
+      if (!acc) return false;
+
+      const saved = await vaultDB.get(`account_data_${accountId}`);
+      state.activeAccountId = accountId;
+      state.celebratedMilestones = new Set();
+      state.selectedDate = getTodayKey();
+      state.activeCategoryFilter = 'الكل';
+
+      if (saved) {
+        state.profile = {
+          name: saved.profile?.name || acc.displayName,
+          startDate: saved.profile?.startDate || getTodayKey(),
+          customCategories: Array.isArray(saved.profile?.customCategories) ? saved.profile.customCategories : []
+        };
+        state.habits = Array.isArray(saved.habits) && saved.habits.length > 0
+          ? saved.habits
+          : DEFAULT_HABITS.map(h => ({ ...h }));
+        state.logs = saved.logs && typeof saved.logs === 'object' ? saved.logs : {};
+      } else {
+        state.profile = {
+          name: acc.displayName,
+          startDate: getTodayKey(),
+          customCategories: []
+        };
+        state.habits = DEFAULT_HABITS.map(h => ({ ...h }));
+        state.logs = {};
+        await saveActiveAccountToVault();
+      }
+
+      await vaultDB.set('active_account_id', accountId);
+      hideAuthOverlay();
+      renderAll();
+      return true;
+    }
+
+    /* ---------------------------------------------------------
+       4. PRIVATE CLOUD PERSISTENCE (Strict Security Rules)
+       --------------------------------------------------------- */
+    async function initPrivatePersistence() {
+      const banner = document.getElementById('sync-banner');
+      const dot = document.getElementById('sync-dot');
+      const text = document.getElementById('sync-text');
+
+      // Step 1: Always initialize Private On-Device Vault first
+      const savedAccounts = await vaultDB.get('accounts_index');
+      state.accounts = Array.isArray(savedAccounts) ? savedAccounts : [];
+      const lastActiveId = await vaultDB.get('active_account_id');
+
+      if (lastActiveId && state.accounts.some(a => a.id === lastActiveId)) {
+        await loadAccountIntoState(lastActiveId);
+      } else if (state.accounts.length > 0) {
+        openAuthOverlay('login');
+      } else {
+        openAuthOverlay('register');
+      }
+
+      // Step 2: Optional secure cloud mirror if running in hosted workspace
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          state.cloudEnabled = false;
+          renderAll();
+          return;
+        }
+
+        banner.classList.remove('hidden');
+        const firebaseConfig = typeof __firebase_config === 'string'
+          ? JSON.parse(__firebase_config)
+          : __firebase_config;
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        state.db = db;
+
+        // RULE 3: Authenticate FIRST before any database operations
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          state.user = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          state.user = cred.user;
+        }
+
+        if (!state.user) {
+          throw new Error('Auth unavailable');
+        }
+
+        state.cloudEnabled = true;
+        attachPrivateListeners();
+
+        dot.classList.remove('animate-pulse');
+        dot.classList.replace('bg-brand-500', 'bg-emerald-500');
+        text.textContent = 'سجلّك الخاص متصل ومحفوظ تلقائياً بسرّية تامة';
+        setTimeout(() => banner.classList.add('hidden'), 3500);
+      } catch (err) {
+        console.error('Persistence initialization fallback:', err);
+        state.cloudEnabled = false;
+        banner.classList.add('hidden');
+        renderAll();
+      }
+    }
+
+    function attachPrivateListeners() {
+      if (!state.user || !state.db) return;
+      const uid = state.user.uid;
+      const appId = state.appId;
+
+      // RULE 1: Strict private user path /artifacts/{appId}/users/{userId}/{collectionName}
+      // RULE 2: Simple document/collection queries only (no orderBy, where, limit)
+      const profileRef = doc(state.db, 'artifacts', appId, 'users', uid, 'mishkat_profile', 'main');
+      const habitsCol = collection(state.db, 'artifacts', appId, 'users', uid, 'mishkat_habits');
+      const logsCol = collection(state.db, 'artifacts', appId, 'users', uid, 'mishkat_logs');
+
+      // 1. Listen to Profile
+      onSnapshot(
+        profileRef,
+        (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            state.profile = {
+              name: data.name || 'صاحب المِشكاة',
+              startDate: data.startDate || getTodayKey(),
+              customCategories: Array.isArray(data.customCategories) ? data.customCategories : []
+            };
+          } else {
+            // Seed initial profile
+            persistProfile();
+          }
+          renderAll();
+        },
+        (error) => console.error('Profile sync error:', error)
+      );
+
+      // 2. Listen to Habits
+      onSnapshot(
+        habitsCol,
+        (snapshot) => {
+          if (snapshot.empty && !state.habitsInitializedFromCloud) {
+            state.habitsInitializedFromCloud = true;
+            // Seed the 19 default worship items for a brand-new user
+            DEFAULT_HABITS.forEach(h => persistHabit(h));
+          } else if (!snapshot.empty) {
+            state.habitsInitializedFromCloud = true;
+            const loaded = [];
+            snapshot.forEach(d => loaded.push({ id: d.id, ...d.data() }));
+            loaded.sort((a, b) => (a.order || 999) - (b.order || 999));
+            state.habits = loaded;
+            renderAll();
+          }
+        },
+        (error) => console.error('Habits sync error:', error)
+      );
+
+      // 3. Listen to Daily Logs
+      onSnapshot(
+        logsCol,
+        (snapshot) => {
+          const map = {};
+          snapshot.forEach(d => {
+            const data = d.data();
+            map[d.id] = {
+              date: d.id,
+              completedIds: Array.isArray(data.completedIds) ? data.completedIds : [],
+              note: data.note || ''
+            };
+          });
+          state.logs = map;
+          renderAll();
+        },
+        (error) => console.error('Logs sync error:', error)
+      );
+    }
+
+    async function persistProfile() {
+      saveActiveAccountToVault();
+      if (!state.cloudEnabled || !state.user || !state.db) return;
+      try {
+        const ref = doc(state.db, 'artifacts', state.appId, 'users', state.user.uid, 'mishkat_profile', 'main');
+        await setDoc(ref, {
+          name: state.profile.name,
+          startDate: state.profile.startDate,
+          customCategories: state.profile.customCategories || [],
+          updatedAt: new Date().toISOString()
+        });
+      } catch (err) {
+        console.error('Error saving profile:', err);
+      }
+    }
+
+    async function persistHabit(habit) {
+      saveActiveAccountToVault();
+      if (!state.cloudEnabled || !state.user || !state.db) return;
+      try {
+        const ref = doc(state.db, 'artifacts', state.appId, 'users', state.user.uid, 'mishkat_habits', habit.id);
+        await setDoc(ref, {
+          title: habit.title,
+          category: habit.category,
+          target: habit.target || '',
+          frequency: habit.frequency || 'daily',
+          points: Number(habit.points) || 1,
+          icon: habit.icon || '✨',
+          tasbihTarget: Number(habit.tasbihTarget) || 0,
+          order: Number(habit.order) || 100
+        });
+      } catch (err) {
+        console.error('Error saving habit:', err);
+      }
+    }
+
+    async function removeHabitFromCloud(habitId) {
+      saveActiveAccountToVault();
+      if (!state.cloudEnabled || !state.user || !state.db) return;
+      try {
+        const ref = doc(state.db, 'artifacts', state.appId, 'users', state.user.uid, 'mishkat_habits', habitId);
+        await deleteDoc(ref);
+      } catch (err) {
+        console.error('Error deleting habit:', err);
+      }
+    }
+
+    async function persistLog(dateKey) {
+      saveActiveAccountToVault();
+      if (!state.cloudEnabled || !state.user || !state.db) return;
+      try {
+        const log = state.logs[dateKey] || { date: dateKey, completedIds: [], note: '' };
+        const ref = doc(state.db, 'artifacts', state.appId, 'users', state.user.uid, 'mishkat_logs', dateKey);
+        await setDoc(ref, {
+          date: dateKey,
+          completedIds: log.completedIds,
+          note: log.note || '',
+          updatedAt: new Date().toISOString()
+        });
+      } catch (err) {
+        console.error('Error saving log:', err);
+      }
+    }
+
+    /* ---------------------------------------------------------
+       5. ANALYTICS & SCORING ENGINE
+       --------------------------------------------------------- */
+    function getAllCategories() {
+      const set = new Set(DEFAULT_CATEGORIES);
+      (state.profile.customCategories || []).forEach(c => set.add(c));
+      state.habits.forEach(h => set.add(h.category));
+      return Array.from(set);
+    }
+
+    function getMaxDailyPoints() {
+      return state.habits
+        .filter(h => h.frequency !== 'weekly')
+        .reduce((sum, h) => sum + (Number(h.points) || 0), 0);
+    }
+
+    function getDayStats(dateKey) {
+      const log = state.logs[dateKey] || { completedIds: [], note: '' };
+      const completedSet = new Set(log.completedIds);
+      let dailyPoints = 0;
+      let weeklyBonusPoints = 0;
+      let totalPoints = 0;
+      let completedCount = 0;
+
+      state.habits.forEach(h => {
+        if (completedSet.has(h.id)) {
+          const pts = Number(h.points) || 0;
+          totalPoints += pts;
+          completedCount++;
+          if (h.frequency === 'weekly') {
+            weeklyBonusPoints += pts;
+          } else {
+            dailyPoints += pts;
+          }
+        }
+      });
+
+      const maxDaily = Math.max(1, getMaxDailyPoints());
+      // Percentage based on daily core target, capped cleanly at 100%
+      const percent = Math.min(100, Math.round((totalPoints / maxDaily) * 100));
+
+      return {
+        dateKey,
+        completedIds: log.completedIds,
+        completedSet,
+        completedCount,
+        totalHabits: state.habits.length,
+        dailyPoints,
+        weeklyBonusPoints,
+        totalPoints,
+        maxDaily,
+        percent,
+        note: log.note || ''
+      };
+    }
+
+    function calculateStreaks() {
+      const today = getTodayKey();
+      // Current streak: count consecutive days ending today (or yesterday if today not logged yet)
+      let currentStreak = 0;
+      let cursor = today;
+      if (getDayStats(cursor).completedCount === 0) {
+        cursor = addDays(today, -1);
+      }
+      while (getDayStats(cursor).completedCount > 0) {
+        currentStreak++;
+        cursor = addDays(cursor, -1);
+        if (currentStreak > 1000) break;
+      }
+
+      // Longest streak across all recorded logs
+      const activeDates = Object.keys(state.logs)
+        .filter(k => (state.logs[k].completedIds || []).length > 0)
+        .sort();
+
+      let longestStreak = 0;
+      let running = 0;
+      let prev = null;
+      activeDates.forEach(d => {
+        if (prev && addDays(prev, 1) === d) {
+          running++;
+        } else {
+          running = 1;
+        }
+        if (running > longestStreak) longestStreak = running;
+        prev = d;
+      });
+
+      return { currentStreak, longestStreak };
+    }
+
+    function computeCategoryBreakdown(dateKeys) {
+      const numDays = dateKeys.length;
+      const numWeeks = Math.max(1, Math.round(numDays / 7));
+      const categories = getAllCategories();
+
+      return categories.map(cat => {
+        const catHabits = state.habits.filter(h => h.category === cat);
+        if (catHabits.length === 0) return null;
+
+        let earned = 0;
+        let possible = 0;
+
+        catHabits.forEach(h => {
+          const pts = Number(h.points) || 0;
+          if (h.frequency === 'weekly') {
+            possible += pts * numWeeks;
+          } else {
+            possible += pts * numDays;
+          }
+
+          dateKeys.forEach(dk => {
+            const log = state.logs[dk];
+            if (log && log.completedIds && log.completedIds.includes(h.id)) {
+              earned += pts;
+            }
+          });
+        });
+
+        const pct = possible > 0 ? Math.min(100, Math.round((earned / possible) * 100)) : 0;
+        return { category: cat, earned, possible, pct };
+      }).filter(Boolean);
+    }
+
+    /* ---------------------------------------------------------
+       6. UI RENDERING — HOME VIEW
+       --------------------------------------------------------- */
+    function renderHome() {
+      const todayKey = getTodayKey();
+      const selKey = state.selectedDate;
+      const stats = getDayStats(selKey);
+      const { currentStreak } = calculateStreaks();
+
+      // Update names
+      document.getElementById('header-user-name').textContent = state.profile.name;
+      document.getElementById('hero-user-name').textContent = state.profile.name;
+
+      // Date label & navigation controls
+      document.getElementById('selected-date-label').textContent = formatArabicFullDate(selKey);
+      document.getElementById('btn-next-day').disabled = (selKey >= todayKey);
+      document.getElementById('btn-jump-today').classList.toggle('hidden', selKey === todayKey);
+      document.getElementById('hero-day-badge').textContent = selKey === todayKey ? 'اليوم' : formatShortNumericDate(selKey);
+      document.getElementById('checklist-heading').textContent = selKey === todayKey
+        ? 'تسجيل اليوم'
+        : `تسجيل ${formatArabicDayMonth(selKey)}`;
+
+      // Motivational dynamic text
+      const remaining = Math.max(0, stats.totalHabits - stats.completedCount);
+      let motivation = '';
+      if (stats.completedCount === 0) {
+        motivation = `ابدأ من جديد، النية تكفي — فاضل ${remaining} بند اليوم.`;
+      } else if (remaining === 0) {
+        motivation = 'ما شاء الله! أتممت جميع بنودك اليوم، ثبّتك الله وزادك نوراً ✨';
+      } else if (stats.percent >= 70) {
+        motivation = `إنجاز رائع! لم يبقَ سوى ${remaining} بنود لإتمام يومك بنور تام.`;
+      } else {
+        motivation = `بداية طيبة ومباركة — استمر، باقي ${remaining} بند لتكمل وردك.`;
+      }
+      document.getElementById('hero-motivation').textContent = motivation;
+
+      // Weekly points sum for the week containing selectedDate
+      const satKey = getSaturdayOfWeek(selKey);
+      const weekDates = getDateRangeArray(satKey, 7);
+      const weekPoints = weekDates.reduce((sum, dk) => sum + getDayStats(dk).totalPoints, 0);
+
+      document.getElementById('hero-week-points').textContent = weekPoints;
+      document.getElementById('hero-streak').textContent = currentStreak;
+      document.getElementById('hero-items-count').textContent = `${stats.completedCount} من ${stats.totalHabits}`;
+      document.getElementById('hero-day-points').textContent = stats.totalPoints;
+      document.getElementById('hero-day-max').textContent = stats.maxDaily;
+
+      const bonusEl = document.getElementById('hero-weekly-bonus');
+      if (stats.weeklyBonusPoints > 0) {
+        bonusEl.textContent = `تشمل +${stats.weeklyBonusPoints} نقطة أسبوعية`;
+        bonusEl.classList.remove('hidden');
+      } else {
+        bonusEl.classList.add('hidden');
+      }
+
+      // Circular progress gauge
+      const circumference = 263.89;
+      const offset = circumference - (stats.percent / 100) * circumference;
+      document.getElementById('hero-progress-ring').style.strokeDashoffset = offset;
+      document.getElementById('hero-percent').textContent = `${stats.percent}%`;
+
+      // Daily personal note
+      const noteInput = document.getElementById('daily-note-input');
+      if (document.activeElement !== noteInput) {
+        noteInput.value = stats.note;
+      }
+
+      // Rotating daily tip based on date
+      const dObj = fromDateKey(selKey);
+      const tipIndex = (dObj.getDate() + dObj.getMonth()) % DAILY_TIPS.length;
+      document.getElementById('daily-tip-text').textContent = DAILY_TIPS[tipIndex];
+
+      // Render Week Strip
+      renderWeekStrip(weekDates, selKey, todayKey);
+
+      // Render Category Filters
+      renderCategoryFilters();
+
+      // Render Checklist
+      renderChecklist(stats);
+    }
+
+    function renderWeekStrip(weekDates, selKey, todayKey) {
+      const container = document.getElementById('week-strip-container');
+      container.innerHTML = weekDates.map(dk => {
+        const d = fromDateKey(dk);
+        const dayName = AR_DAYS_SHORT[d.getDay()];
+        const st = getDayStats(dk);
+        const isSelected = dk === selKey;
+        const isFuture = dk > todayKey;
+        const hasActivity = st.totalPoints > 0;
+
+        return `
+          <button onclick="${isFuture ? '' : `selectDate('${dk}')`}"
+                  ${isFuture ? 'disabled' : ''}
+                  class="flex flex-col items-center justify-between py-2.5 px-1 rounded-2xl border transition-all duration-200
+                  ${isSelected
+                    ? 'bg-brand-800 text-white border-brand-800 shadow-pill scale-[1.03]'
+                    : isFuture
+                      ? 'bg-slate-50/70 dark:bg-slate-800/30 border-transparent text-slate-300 dark:text-slate-600 cursor-not-allowed'
+                      : 'bg-surface-light dark:bg-slate-800/60 border-slate-200/60 dark:border-slate-700/70 text-slate-700 dark:text-slate-200 hover:border-brand-400'}">
+            <span class="text-[11px] sm:text-xs font-bold">${dayName}</span>
+            <span class="text-[10px] font-num opacity-70 my-0.5">${d.getDate()}</span>
+            <div class="w-8 h-1.5 rounded-full overflow-hidden ${isSelected ? 'bg-brand-900/60' : 'bg-slate-200 dark:bg-slate-700'} my-1">
+              <div class="h-full rounded-full ${isSelected ? 'bg-gold-400' : 'bg-brand-500'}" style="width: ${st.percent}%"></div>
+            </div>
+            <span class="text-[10px] font-extrabold font-num ${hasActivity ? (isSelected ? 'text-gold-400' : 'text-brand-700 dark:text-brand-300') : 'opacity-50'}">
+              ${st.percent}%
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderCategoryFilters() {
+      const container = document.getElementById('category-filters');
+      const usedCategories = ['الكل', ...getAllCategories().filter(c => state.habits.some(h => h.category === c))];
+
+      container.innerHTML = usedCategories.map(cat => {
+        const active = state.activeCategoryFilter === cat;
+        return `
+          <button onclick="setCategoryFilter('${escapeAttr(cat)}')"
+                  class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all
+                  ${active
+                    ? 'bg-brand-800 text-white shadow-sm'
+                    : 'bg-white dark:bg-surface-darkCard text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 hover:border-brand-400'}">
+            ${escapeHtml(cat)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderChecklist(stats) {
+      const container = document.getElementById('checklist-container');
+      const categories = getAllCategories();
+
+      const filteredCats = categories.filter(cat => {
+        if (state.activeCategoryFilter !== 'الكل' && cat !== state.activeCategoryFilter) return false;
+        return state.habits.some(h => h.category === cat);
+      });
+
+      if (filteredCats.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-surface-darkCard rounded-3xl p-8 text-center border border-slate-200/70 dark:border-slate-800">
+            <p class="text-slate-500 dark:text-slate-400 font-bold mb-3">لا توجد بنود في هذا القسم حالياً</p>
+            <button onclick="openHabitModal()" class="px-5 py-2.5 rounded-2xl bg-brand-800 text-white text-sm font-bold">+ أضف أول بند</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filteredCats.map(cat => {
+        const items = state.habits.filter(h => h.category === cat);
+        const doneInCat = items.filter(h => stats.completedSet.has(h.id)).length;
+
+        const itemsHtml = items.map(h => {
+          const isDone = stats.completedSet.has(h.id);
+          const hasTasbih = Number(h.tasbihTarget) > 0;
+
+          return `
+            <div id="habit-card-${h.id}" class="group flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl border transition-all duration-200
+                        ${isDone
+                          ? 'bg-brand-50/80 dark:bg-brand-900/30 border-brand-300/80 dark:border-brand-700/70'
+                          : 'bg-white dark:bg-surface-darkCard border-slate-200/70 dark:border-slate-800 hover:border-brand-300 dark:hover:border-brand-700'}">
+
+              <!-- Main Clickable Toggle Area -->
+              <div onclick="toggleHabit('${h.id}', event)" class="flex items-center gap-3 flex-1 cursor-pointer select-none min-w-0">
+                <!-- Custom Checkbox -->
+                <div class="w-7 h-7 rounded-xl flex items-center justify-center shrink-0 transition-all
+                            ${isDone
+                              ? 'bg-brand-700 text-white shadow-sm animate-check'
+                              : 'bg-surface-light dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-600 group-hover:border-brand-500'}">
+                  ${isDone
+                    ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>'
+                    : ''}
+                </div>
+
+                <!-- Icon & Text -->
+                <span class="text-lg shrink-0">${escapeHtml(h.icon || '✨')}</span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <p class="text-sm sm:text-base font-bold truncate ${isDone ? 'text-brand-900 dark:text-brand-100 line-through decoration-brand-500/60' : 'text-slate-800 dark:text-slate-100'}">
+                      ${escapeHtml(h.title)}
+                    </p>
+                    ${h.frequency === 'weekly'
+                      ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">أسبوعي</span>'
+                      : ''}
+                  </div>
+                  ${h.target
+                    ? `<p class="text-xs text-slate-400 dark:text-slate-400 font-medium mt-0.5">${escapeHtml(h.target)}</p>`
+                    : ''}
+                </div>
+              </div>
+
+              <!-- Right Controls: Tasbih, Edit, Points -->
+              <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                ${hasTasbih ? `
+                  <button onclick="openTasbihModal('${h.id}')" title="افتح المسبحة"
+                          class="px-2.5 py-1.5 rounded-xl bg-brand-100/80 dark:bg-brand-900/50 hover:bg-brand-200 text-brand-800 dark:text-brand-200 text-xs font-bold transition-colors">
+                    📿 عدّاد
+                  </button>
+                ` : ''}
+
+                <button onclick="openHabitModal('${h.id}')" title="تعديل البند"
+                        class="w-8 h-8 rounded-xl text-slate-400 hover:text-brand-700 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                  </svg>
+                </button>
+
+                <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold font-num
+                             ${isDone
+                               ? 'bg-brand-700 text-white'
+                               : 'bg-surface-light dark:bg-slate-800 text-brand-800 dark:text-brand-300'}">
+                  +${h.points}
+                </span>
+              </div>
+
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white/60 dark:bg-surface-darkCard/50 rounded-3xl p-3.5 sm:p-4 border border-slate-200/50 dark:border-slate-800/80 space-y-2.5">
+            <div class="flex items-center justify-between px-1">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-xl bg-brand-100/80 dark:bg-brand-900/50 text-brand-900 dark:text-brand-200 text-xs font-extrabold">
+                  ${escapeHtml(cat)}
+                </span>
+                <span class="text-xs font-bold text-slate-400 font-num">${doneInCat}/${items.length}</span>
+              </div>
+              <button onclick="openHabitModal(null, '${escapeAttr(cat)}')" class="text-[11px] font-bold text-brand-700 dark:text-brand-300 hover:underline">
+                + أضف في ${escapeHtml(cat)}
+              </button>
+            </div>
+            <div class="space-y-2">
+              ${itemsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ---------------------------------------------------------
+       7. UI RENDERING — REPORTS VIEW (تقاريري)
+       --------------------------------------------------------- */
+    function renderReports() {
+      // Highlight active report tab
+      ['daily', 'weekly', 'monthly'].forEach(m => {
+        const el = document.getElementById(`rep-tab-${m}`);
+        if (state.reportMode === m) {
+          el.className = 'rep-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-surface-darkCard text-brand-900 dark:text-white shadow-sm transition-all';
+        } else {
+          el.className = 'rep-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 transition-all';
+        }
+      });
+
+      document.getElementById('btn-report-next').disabled = (state.reportOffset >= 0);
+
+      const today = getTodayKey();
+      let dateKeys = [];
+      let typeLabel = '';
+      let rangeLabel = '';
+      let pointsCaption = '';
+
+      if (state.reportMode === 'daily') {
+        const targetDate = addDays(today, state.reportOffset);
+        dateKeys = [targetDate];
+        typeLabel = 'تقرير يومي';
+        rangeLabel = formatArabicFullDate(targetDate);
+        pointsCaption = 'نقاط اليوم';
+      } else if (state.reportMode === 'weekly') {
+        const thisSat = getSaturdayOfWeek(today);
+        const startSat = addDays(thisSat, state.reportOffset * 7);
+        dateKeys = getDateRangeArray(startSat, 7);
+        typeLabel = 'تقرير أسبوعي';
+        rangeLabel = `${formatArabicDayMonth(dateKeys[0])} — ${formatArabicDayMonth(dateKeys[6])}`;
+        pointsCaption = 'نقاط الأسبوع';
+      } else {
+        // Monthly: 28–30 days ending on current day shifted by 30-day blocks
+        const endDate = addDays(today, state.reportOffset * 30);
+        const startDate = addDays(endDate, -29);
+        dateKeys = getDateRangeArray(startDate, 30);
+        typeLabel = 'تقرير شهري';
+        rangeLabel = `${formatArabicDayMonth(dateKeys[0])} — ${formatArabicDayMonth(dateKeys[dateKeys.length - 1])}`;
+        pointsCaption = 'نقاط الشهر';
+      }
+
+      document.getElementById('report-period-nav-label').textContent =
+        state.reportOffset === 0 ? 'الفترة الحالية' : rangeLabel;
+
+      const dayStatsList = dateKeys.map(dk => getDayStats(dk));
+      const totalPoints = dayStatsList.reduce((s, d) => s + d.totalPoints, 0);
+      const loggedDays = dayStatsList.filter(d => d.completedCount > 0).length;
+
+      document.getElementById('report-type-label').textContent = typeLabel;
+      document.getElementById('report-date-range').textContent = rangeLabel;
+      document.getElementById('report-total-points').textContent = totalPoints;
+      document.getElementById('report-points-caption').textContent = pointsCaption;
+      document.getElementById('report-logged-days').textContent = `أيام التسجيل: ${loggedDays}`;
+
+      // Render Chart based on mode
+      const chartBox = document.getElementById('report-chart-container');
+      const maxDaily = Math.max(10, getMaxDailyPoints());
+
+      if (state.reportMode === 'weekly') {
+        chartBox.innerHTML = buildBarChartSVG(
+          dayStatsList.map(d => ({
+            label: formatShortNumericDate(d.dateKey),
+            subLabel: AR_DAYS_SHORT[fromDateKey(d.dateKey).getDay()],
+            value: d.totalPoints
+          })),
+          Math.max(maxDaily, ...dayStatsList.map(d => d.totalPoints))
+        );
+      } else if (state.reportMode === 'monthly') {
+        // Group 30 days into weekly or 5-day readable points, or show full smooth curve like IMG_5386
+        chartBox.innerHTML = buildAreaChartSVG(
+          dayStatsList.map(d => ({
+            label: formatShortNumericDate(d.dateKey),
+            value: d.totalPoints
+          })),
+          Math.max(maxDaily, ...dayStatsList.map(d => d.totalPoints)),
+          6
+        );
+      } else {
+        // Daily chart: Category points earned vs max for that day
+        const cats = computeCategoryBreakdown(dateKeys);
+        chartBox.innerHTML = buildBarChartSVG(
+          cats.map(c => ({ label: c.category, subLabel: `${c.pct}%`, value: c.earned })),
+          Math.max(10, ...cats.map(c => c.possible))
+        );
+      }
+
+      // Render Category Progress Breakdown
+      const catBreakdown = computeCategoryBreakdown(dateKeys);
+      renderCategoryProgressList('report-categories-container', catBreakdown);
+
+      // Show Daily Items Summary in Daily Mode
+      const dailyDetails = document.getElementById('report-daily-details');
+      if (state.reportMode === 'daily') {
+        dailyDetails.classList.remove('hidden');
+        const doneIds = dayStatsList[0].completedSet;
+        const doneHabits = state.habits.filter(h => doneIds.has(h.id));
+        const listEl = document.getElementById('report-daily-list');
+        if (doneHabits.length === 0) {
+          listEl.innerHTML = `<p class="text-xs text-slate-400 font-medium">لم يتم تسجيل أي بند في هذا اليوم بعد.</p>`;
+        } else {
+          listEl.innerHTML = doneHabits.map(h => `
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-900 dark:text-brand-200 text-xs font-bold">
+              ${escapeHtml(h.icon || '✨')} ${escapeHtml(h.title)} (+${h.points})
+            </span>
+          `).join('');
+        }
+      } else {
+        dailyDetails.classList.add('hidden');
+      }
+    }
+
+    /* ---------------------------------------------------------
+       8. UI RENDERING — PROFILE VIEW (بروفايلي)
+       --------------------------------------------------------- */
+    function renderProfile() {
+      const today = getTodayKey();
+      const startDate = state.profile.startDate || addDays(today, -29);
+      const journeyDays = daysBetween(startDate, today);
+
+      document.getElementById('profile-user-name').textContent = state.profile.name;
+      document.getElementById('profile-journey-meta').textContent =
+        `معنا منذ ${formatArabicDayMonth(startDate)} — ${journeyDays} يوم في الرحلة`;
+
+      // Compute 30-day window & full journey stats
+      const last30Keys = getDateRangeArray(addDays(today, -29), 30);
+      const allLogKeys = Object.keys(state.logs);
+      const totalPointsAllTime = allLogKeys.reduce((sum, dk) => sum + getDayStats(dk).totalPoints, 0);
+
+      const last30Stats = last30Keys.map(dk => getDayStats(dk));
+      const loggedDays30 = last30Stats.filter(d => d.completedCount > 0).length;
+      const avgPercent30 = Math.round(last30Stats.reduce((s, d) => s + d.percent, 0) / last30Stats.length);
+      const { currentStreak, longestStreak } = calculateStreaks();
+
+      // KPIs
+      document.getElementById('kpi-total-points').textContent = totalPointsAllTime;
+      document.getElementById('kpi-logged-days').textContent = loggedDays30;
+      document.getElementById('kpi-logged-sub').textContent = `من آخر 30 يوم`;
+      document.getElementById('kpi-longest-streak').textContent = longestStreak;
+      document.getElementById('kpi-current-streak-sub').textContent = `حالياً ${currentStreak} يوم`;
+      document.getElementById('kpi-avg-rate').textContent = `${avgPercent30}%`;
+
+      // 30-day chart
+      const maxDaily = Math.max(10, getMaxDailyPoints());
+      document.getElementById('profile-30d-max-label').textContent = `النقاط كل يوم من ${maxDaily}`;
+      document.getElementById('profile-30d-chart').innerHTML = buildAreaChartSVG(
+        last30Stats.map(d => ({ label: formatShortNumericDate(d.dateKey), value: d.totalPoints })),
+        Math.max(maxDaily, ...last30Stats.map(d => d.totalPoints)),
+        5
+      );
+
+      // Categories over 30 days
+      const cat30 = computeCategoryBreakdown(last30Keys);
+      renderCategoryProgressList('profile-categories-container', cat30);
+
+      // Most Consistent Habits
+      const habitCounts = state.habits.map(h => {
+        let count = 0;
+        allLogKeys.forEach(dk => {
+          if (state.logs[dk] && state.logs[dk].completedIds && state.logs[dk].completedIds.includes(h.id)) {
+            count++;
+          }
+        });
+        return { habit: h, count };
+      }).sort((a, b) => b.count - a.count).slice(0, 8);
+
+      document.getElementById('profile-top-habits').innerHTML = habitCounts.map(item => `
+        <div class="flex items-center justify-between py-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-base">${escapeHtml(item.habit.icon || '✨')}</span>
+            <span class="text-sm font-bold text-slate-700 dark:text-slate-200 truncate">${escapeHtml(item.habit.title)}</span>
+          </div>
+          <span class="shrink-0 px-3 py-1 rounded-xl text-xs font-extrabold font-num
+                       ${item.count > 0
+                         ? 'bg-brand-50 dark:bg-brand-900/50 text-brand-800 dark:text-brand-200'
+                         : 'bg-slate-100 dark:bg-slate-800 text-slate-400'}">
+            ${item.count} يوم
+          </span>
+        </div>
+      `).join('');
+
+      // Daily History Accordion (Reverse chronological, 30+ days)
+      const totalDaysToShow = state.historyExpanded ? Math.max(30, journeyDays) : 10;
+      const historyKeys = [];
+      for (let i = 0; i < Math.min(totalDaysToShow, 90); i++) {
+        historyKeys.push(addDays(today, -i));
+      }
+
+      document.getElementById('history-range-badge').textContent = `آخر ${Math.max(30, journeyDays)} يوم`;
+      const btnToggle = document.getElementById('btn-toggle-all-days');
+      btnToggle.textContent = state.historyExpanded
+        ? 'عرض مختصر (آخر 10 أيام)'
+        : `عرض كل الأيام (${Math.min(Math.max(30, journeyDays), 90)})`;
+
+      document.getElementById('profile-days-log').innerHTML = historyKeys.map(dk => {
+        const st = getDayStats(dk);
+        const isOpen = state.expandedDayKey === dk;
+        const badgeClass = st.totalPoints > 0
+          ? 'bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/50'
+          : 'bg-brand-50/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400';
+
+        const completedHabits = state.habits.filter(h => st.completedSet.has(h.id));
+
+        return `
+          <div class="py-3">
+            <button onclick="toggleDayAccordion('${dk}')" class="w-full flex items-center justify-between gap-3 text-right group">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full ${st.totalPoints > 0 ? 'bg-brand-600' : 'bg-slate-300 dark:bg-slate-600'}"></span>
+                  <span class="text-sm font-extrabold text-slate-800 dark:text-slate-100 group-hover:text-brand-700 transition-colors">
+                    ${AR_DAYS[fromDateKey(dk).getDay()]} ${formatArabicDayMonth(dk)}
+                  </span>
+                </div>
+                <p class="text-xs text-slate-400 font-medium pr-4 mt-0.5">${st.completedCount} بند مسجل</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-xl text-xs font-extrabold font-num ${badgeClass}">
+                  ${st.totalPoints} • ${st.percent}%
+                </span>
+                <svg class="w-4 h-4 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </div>
+            </button>
+
+            ${isOpen ? `
+              <div class="mt-3 mr-4 p-3.5 rounded-2xl bg-surface-light dark:bg-slate-800/60 space-y-2.5 animate-view">
+                ${st.note ? `<p class="text-xs font-semibold text-brand-800 dark:text-brand-200 bg-white dark:bg-surface-darkCard px-3 py-2 rounded-xl">📝 ${escapeHtml(st.note)}</p>` : ''}
+                ${completedHabits.length > 0
+                  ? `<div class="flex flex-wrap gap-1.5">
+                      ${completedHabits.map(h => `
+                        <span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-white dark:bg-surface-darkCard text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700">
+                          ${escapeHtml(h.icon || '✨')} ${escapeHtml(h.title)} (+${h.points})
+                        </span>
+                      `).join('')}
+                     </div>`
+                  : `<p class="text-xs text-slate-400">لم تُسجّل بنود في هذا اليوم.</p>`}
+                <div class="pt-1">
+                  <button onclick="jumpToEditDay('${dk}')" class="text-xs font-bold text-brand-700 dark:text-brand-300 hover:underline">
+                    ✏️ فتح وتعديل تسجيل هذا اليوم ←
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ---------------------------------------------------------
+       9. CRISP RESPONSIVE SVG CHARTS (Print & Retina Friendly)
+       --------------------------------------------------------- */
+    function renderCategoryProgressList(containerId, list) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = list.map(item => `
+        <div class="grid grid-cols-12 items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+          <div class="col-span-3 sm:col-span-3 font-bold text-slate-700 dark:text-slate-200 truncate">
+            ${escapeHtml(item.category)}
+          </div>
+          <div class="col-span-5 sm:col-span-6">
+            <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-l from-brand-500 to-brand-800 transition-all duration-500"
+                   style="width: ${item.pct}%"></div>
+            </div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 text-left font-extrabold font-num text-slate-800 dark:text-slate-100">
+            ${item.pct}%
+          </div>
+          <div class="col-span-2 text-left text-xs font-semibold font-num text-slate-400">
+            ${item.earned}/${item.possible}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function buildBarChartSVG(data, maxVal) {
+      const safeMax = Math.max(7, Math.ceil(maxVal / 7) * 7);
+      const width = 640;
+      const height = 250;
+      const padLeft = 36;
+      const padRight = 16;
+      const padTop = 20;
+      const padBottom = 42;
+      const plotW = width - padLeft - padRight;
+      const plotH = height - padTop - padBottom;
+
+      // Y-axis grid lines (6 steps)
+      const steps = 6;
+      let gridSvg = '';
+      for (let i = 0; i <= steps; i++) {
+        const val = Math.round((safeMax / steps) * i);
+        const y = padTop + plotH - (i / steps) * plotH;
+        gridSvg += `
+          <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="currentColor" class="text-slate-200 dark:text-slate-800" stroke-width="1"/>
+          <text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" class="fill-slate-400 text-[11px] font-num">${val}</text>
+        `;
+      }
+
+      const count = Math.max(1, data.length);
+      const slotW = plotW / count;
+      const barW = Math.min(34, slotW * 0.48);
+
+      let barsSvg = '';
+      data.forEach((d, idx) => {
+        const cx = padLeft + idx * slotW + slotW / 2;
+        const barH = Math.max(d.value > 0 ? 6 : 0, (d.value / safeMax) * plotH);
+        const y = padTop + plotH - barH;
+        const x = cx - barW / 2;
+
+        barsSvg += `
+          <g class="group">
+            ${barH > 0 ? `
+              <rect x="${x}" y="${y}" width="${barW}" height="${barH}" rx="7"
+                    fill="#148F7C" stroke="#0E4F46" stroke-width="1.5"
+                    class="transition-opacity group-hover:opacity-85"/>
+              <text x="${cx}" y="${y - 6}" text-anchor="middle" class="fill-brand-800 dark:fill-brand-200 text-[11px] font-bold font-num">${d.value}</text>
+            ` : `
+              <rect x="${x}" y="${padTop + plotH - 2}" width="${barW}" height="2" rx="1" class="fill-slate-200 dark:fill-slate-700"/>
+            `}
+            <text x="${cx}" y="${height - 20}" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[11px] font-semibold font-num">${escapeHtml(d.label)}</text>
+            ${d.subLabel ? `<text x="${cx}" y="${height - 5}" text-anchor="middle" class="fill-slate-400 text-[10px]">${escapeHtml(d.subLabel)}</text>` : ''}
+          </g>
+        `;
+      });
+
+      return `
+        <svg viewBox="0 0 ${width} ${height}" class="w-full min-w-[320px] h-auto select-none" dir="ltr">
+          ${gridSvg}
+          ${barsSvg}
+        </svg>
+      `;
+    }
+
+    function buildAreaChartSVG(data, maxVal, labelInterval = 5) {
+      const safeMax = Math.max(10, Math.ceil(maxVal / 5) * 5);
+      const width = 680;
+      const height = 240;
+      const padLeft = 36;
+      const padRight = 18;
+      const padTop = 20;
+      const padBottom = 36;
+      const plotW = width - padLeft - padRight;
+      const plotH = height - padTop - padBottom;
+
+      const steps = 5;
+      let gridSvg = '';
+      for (let i = 0; i <= steps; i++) {
+        const val = Math.round((safeMax / steps) * i);
+        const y = padTop + plotH - (i / steps) * plotH;
+        gridSvg += `
+          <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="currentColor" class="text-slate-200 dark:text-slate-800" stroke-width="1"/>
+          <text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" class="fill-slate-400 text-[11px] font-num">${val}</text>
+        `;
+      }
+
+      const n = Math.max(2, data.length);
+      const points = data.map((d, idx) => {
+        const x = padLeft + (idx / (n - 1)) * plotW;
+        const y = padTop + plotH - (d.value / safeMax) * plotH;
+        return { x, y, ...d };
+      });
+
+      const linePath = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+      const areaPath = `${linePath} L ${points[points.length - 1].x.toFixed(1)} ${(padTop + plotH).toFixed(1)} L ${points[0].x.toFixed(1)} ${(padTop + plotH).toFixed(1)} Z`;
+
+      const dotsSvg = points.map((p, idx) => {
+        const showLabel = idx === 0 || idx === points.length - 1 || idx % labelInterval === 0;
+        return `
+          <g>
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.value > 0 ? 4 : 2.5}"
+                    fill="${p.value > 0 ? '#115E59' : '#94A3B8'}" stroke="#FFFFFF" stroke-width="1.5">
+              <title>${p.label}: ${p.value} نقطة</title>
+            </circle>
+            ${showLabel ? `<text x="${p.x.toFixed(1)}" y="${height - 10}" text-anchor="middle" class="fill-slate-400 text-[10px] font-num">${escapeHtml(p.label)}</text>` : ''}
+          </g>
+        `;
+      }).join('');
+
+      const gradId = 'mishkatGrad_' + Math.floor(Math.random() * 10000);
+      return `
+        <svg viewBox="0 0 ${width} ${height}" class="w-full min-w-[340px] h-auto select-none" dir="ltr">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1D8474" stop-opacity="0.38"/>
+              <stop offset="100%" stop-color="#1D8474" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          ${gridSvg}
+          <path d="${areaPath}" fill="url(#${gradId})"/>
+          <path d="${linePath}" fill="none" stroke="#115E59" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+          ${dotsSvg}
+        </svg>
+      `;
+    }
+
+    /* ---------------------------------------------------------
+       10. USER INTERACTIONS & ACTIONS
+       --------------------------------------------------------- */
+    function renderAll() {
+      // Update active nav pills
+      ['home', 'reports', 'profile'].forEach(tab => {
+        const btn = document.getElementById(`nav-${tab}`);
+        const view = document.getElementById(`view-${tab}`);
+        if (state.activeTab === tab) {
+          btn.className = 'nav-pill flex-1 sm:flex-none px-5 py-2 rounded-xl text-sm font-bold bg-brand-800 text-white shadow-pill transition-all duration-200';
+          view.classList.remove('hidden');
+        } else {
+          btn.className = 'nav-pill flex-1 sm:flex-none px-5 py-2 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-surface-light dark:hover:bg-slate-800 transition-all duration-200';
+          view.classList.add('hidden');
+        }
+      });
+
+      if (state.activeTab === 'home') renderHome();
+      if (state.activeTab === 'reports') renderReports();
+      if (state.activeTab === 'profile') renderProfile();
+    }
+
+    window.switchTab = function(tab) {
+      state.activeTab = tab;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.selectDate = function(dateKey) {
+      if (dateKey > getTodayKey()) return;
+      state.selectedDate = dateKey;
+      renderHome();
+    };
+
+    window.shiftSelectedDate = function(delta) {
+      const next = addDays(state.selectedDate, delta);
+      if (next > getTodayKey()) return;
+      state.selectedDate = next;
+      renderHome();
+    };
+
+    window.jumpToToday = function() {
+      state.selectedDate = getTodayKey();
+      renderHome();
+    };
+
+    window.jumpToEditDay = function(dateKey) {
+      state.selectedDate = dateKey;
+      state.activeTab = 'home';
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`تم فتح يوم ${formatArabicDayMonth(dateKey)} للتعديل`);
+    };
+
+    window.setCategoryFilter = function(cat) {
+      state.activeCategoryFilter = cat;
+      renderHome();
+    };
+
+    window.toggleHabit = function(habitId, ev = null) {
+      const dk = state.selectedDate;
+      if (!state.logs[dk]) {
+        state.logs[dk] = { date: dk, completedIds: [], note: '' };
+      }
+      const list = state.logs[dk].completedIds;
+      const idx = list.indexOf(habitId);
+      const habit = state.habits.find(h => h.id === habitId);
+
+      // Capture tap/click coordinates before DOM re-renders
+      let fxX = null;
+      let fxY = null;
+      if (ev && typeof ev.clientX === 'number' && ev.clientX > 0) {
+        fxX = ev.clientX;
+        fxY = ev.clientY;
+      }
+
+      let justCompleted = false;
+      if (idx >= 0) {
+        list.splice(idx, 1);
+        playUncheckSound();
+      } else {
+        list.push(habitId);
+        justCompleted = true;
+        playCompleteSound();
+        if (habit) showToast(`تقبّل الله! +${habit.points} نقطة (${habit.title})`);
+      }
+
+      renderAll();
+      persistLog(dk);
+
+      if (justCompleted && habit) {
+        triggerCardAndBurstFX(habitId, habit.points, fxX, fxY);
+        checkAndTriggerCelebration(dk);
+      }
+    };
+
+    window.saveDailyNote = function() {
+      const dk = state.selectedDate;
+      const val = document.getElementById('daily-note-input').value.trim();
+      if (!state.logs[dk]) {
+        state.logs[dk] = { date: dk, completedIds: [], note: '' };
+      }
+      state.logs[dk].note = val;
+      persistLog(dk);
+
+      const badge = document.getElementById('note-saved-badge');
+      badge.classList.remove('opacity-0');
+      setTimeout(() => badge.classList.add('opacity-0'), 2000);
+    };
+
+    // Reports controls
+    window.setReportMode = function(mode) {
+      state.reportMode = mode;
+      state.reportOffset = 0;
+      renderReports();
+    };
+
+    window.shiftReportOffset = function(delta) {
+      const next = state.reportOffset + delta;
+      if (next > 0) return;
+      state.reportOffset = next;
+      renderReports();
+    };
+
+    window.printReport = function() {
+      window.print();
+    };
+
+    // Profile history controls
+    window.toggleDayAccordion = function(dk) {
+      state.expandedDayKey = state.expandedDayKey === dk ? null : dk;
+      renderProfile();
+    };
+
+    window.toggleHistoryLength = function() {
+      state.historyExpanded = !state.historyExpanded;
+      renderProfile();
+    };
+
+    /* ---------------------------------------------------------
+       11. ADD / EDIT / DELETE CUSTOM HABITS MODAL
+       --------------------------------------------------------- */
+    window.openHabitModal = function(editId = null, prefillCategory = null) {
+      const modal = document.getElementById('habit-modal');
+      const select = document.getElementById('habit-category-select');
+      const cats = getAllCategories();
+
+      select.innerHTML = cats.map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`).join('') +
+        `<option value="__NEW__">+ إضافة قسم جديد...</option>`;
+
+      // Populate icon picker
+      const iconPicker = document.getElementById('icon-picker');
+      const editingHabit = editId ? state.habits.find(h => h.id === editId) : null;
+      const currentIcon = editingHabit ? (editingHabit.icon || '✨') : '✨';
+
+      document.getElementById('habit-icon-input').value = currentIcon;
+      iconPicker.innerHTML = AVAILABLE_ICONS.map(ic => `
+        <button type="button" onclick="selectHabitIcon('${ic}')" data-icon="${ic}"
+                class="icon-btn w-10 h-10 rounded-xl border text-lg flex items-center justify-center transition-all
+                ${ic === currentIcon ? 'bg-brand-100 dark:bg-brand-900 border-brand-600 scale-110' : 'bg-surface-light dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">
+          ${ic}
+        </button>
+      `).join('');
+
+      document.getElementById('custom-cat-wrapper').classList.add('hidden');
+      document.getElementById('habit-custom-category').value = '';
+      showDeleteConfirm(false);
+
+      if (editingHabit) {
+        document.getElementById('habit-modal-title').textContent = 'تعديل العبادة أو الذكر';
+        document.getElementById('habit-edit-id').value = editingHabit.id;
+        document.getElementById('habit-title-input').value = editingHabit.title;
+        select.value = editingHabit.category;
+        document.getElementById('habit-target-input').value = editingHabit.target || '';
+        document.getElementById('habit-freq-select').value = editingHabit.frequency || 'daily';
+        document.getElementById('habit-points-input').value = editingHabit.points || 2;
+        document.getElementById('habit-tasbih-input').value = editingHabit.tasbihTarget || '';
+        document.getElementById('habit-delete-section').classList.remove('hidden');
+      } else {
+        document.getElementById('habit-modal-title').textContent = 'إضافة عبادة أو ذكر جديد';
+        document.getElementById('habit-edit-id').value = '';
+        document.getElementById('habit-title-input').value = '';
+        select.value = prefillCategory || 'ذكر';
+        document.getElementById('habit-target-input').value = '';
+        document.getElementById('habit-freq-select').value = 'daily';
+        document.getElementById('habit-points-input').value = 2;
+        document.getElementById('habit-tasbih-input').value = '';
+        document.getElementById('habit-delete-section').classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeHabitModal = function() {
+      const modal = document.getElementById('habit-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.toggleCustomCategoryInput = function() {
+      const val = document.getElementById('habit-category-select').value;
+      const wrap = document.getElementById('custom-cat-wrapper');
+      if (val === '__NEW__') {
+        wrap.classList.remove('hidden');
+        document.getElementById('habit-custom-category').focus();
+      } else {
+        wrap.classList.add('hidden');
+      }
+    };
+
+    window.selectHabitIcon = function(ic) {
+      document.getElementById('habit-icon-input').value = ic;
+      document.querySelectorAll('.icon-btn').forEach(btn => {
+        if (btn.dataset.icon === ic) {
+          btn.className = 'icon-btn w-10 h-10 rounded-xl border text-lg flex items-center justify-center transition-all bg-brand-100 dark:bg-brand-900 border-brand-600 scale-110';
+        } else {
+          btn.className = 'icon-btn w-10 h-10 rounded-xl border text-lg flex items-center justify-center transition-all bg-surface-light dark:bg-slate-800 border-slate-200 dark:border-slate-700';
+        }
+      });
+    };
+
+    window.saveHabitForm = function(e) {
+      e.preventDefault();
+      const editId = document.getElementById('habit-edit-id').value;
+      const title = document.getElementById('habit-title-input').value.trim();
+      let category = document.getElementById('habit-category-select').value;
+      const customCat = document.getElementById('habit-custom-category').value.trim();
+      const target = document.getElementById('habit-target-input').value.trim();
+      const frequency = document.getElementById('habit-freq-select').value;
+      const points = Math.max(1, Math.min(10, Number(document.getElementById('habit-points-input').value) || 2));
+      const tasbihTarget = Math.max(0, Number(document.getElementById('habit-tasbih-input').value) || 0);
+      const icon = document.getElementById('habit-icon-input').value || '✨';
+
+      if (!title) return;
+      if (category === '__NEW__') {
+        if (!customCat) {
+          showToast('اكتب اسم القسم الجديد أولاً');
+          return;
+        }
+        category = customCat;
+        if (!state.profile.customCategories.includes(customCat)) {
+          state.profile.customCategories.push(customCat);
+          persistProfile();
+        }
+      }
+
+      if (editId) {
+        const idx = state.habits.findIndex(h => h.id === editId);
+        if (idx >= 0) {
+          state.habits[idx] = { ...state.habits[idx], title, category, target, frequency, points, tasbihTarget, icon };
+          persistHabit(state.habits[idx]);
+          showToast('تم تحديث البند بنجاح ✓');
+        }
+      } else {
+        const newHabit = {
+          id: 'h_custom_' + Date.now(),
+          title,
+          category,
+          target: target || (frequency === 'weekly' ? '1 مرة - أسبوعي' : '1 مرة'),
+          frequency,
+          points,
+          icon,
+          tasbihTarget,
+          order: state.habits.length + 1
+        };
+        state.habits.push(newHabit);
+        persistHabit(newHabit);
+        showToast(`تمت إضافة "${title}" إلى جدولك ✓`);
+      }
+
+      closeHabitModal();
+      renderAll();
+    };
+
+    window.showDeleteConfirm = function(show) {
+      document.getElementById('habit-delete-init').classList.toggle('hidden', show);
+      const conf = document.getElementById('habit-delete-confirm');
+      conf.classList.toggle('hidden', !show);
+      conf.classList.toggle('flex', show);
+    };
+
+    window.confirmDeleteHabit = function() {
+      const editId = document.getElementById('habit-edit-id').value;
+      if (!editId) return;
+      state.habits = state.habits.filter(h => h.id !== editId);
+      removeHabitFromCloud(editId);
+      closeHabitModal();
+      renderAll();
+      showToast('تم حذف البند');
+    };
+
+    /* ---------------------------------------------------------
+       12. QUICK TASBIH COUNTER MODAL
+       --------------------------------------------------------- */
+    window.openTasbihModal = function(habitId) {
+      const h = state.habits.find(x => x.id === habitId);
+      if (!h) return;
+      state.tasbih = { habitId: h.id, count: 0, target: Number(h.tasbihTarget) || 100 };
+      document.getElementById('tasbih-title').textContent = h.title;
+      document.getElementById('tasbih-target-text').textContent = `الهدف: ${state.tasbih.target} مرة`;
+      document.getElementById('tasbih-count').textContent = '0';
+
+      const modal = document.getElementById('tasbih-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeTasbihModal = function() {
+      const modal = document.getElementById('tasbih-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.incrementTasbih = function() {
+      state.tasbih.count++;
+      document.getElementById('tasbih-count').textContent = state.tasbih.count;
+      playTasbihSound();
+
+      // Subtle sparkle on every 33rd tap or when reaching target
+      if (state.tasbih.count === state.tasbih.target || state.tasbih.count % 33 === 0) {
+        const tapBtn = document.getElementById('tasbih-tap-btn');
+        if (tapBtn) {
+          const rect = tapBtn.getBoundingClientRect();
+          spawnSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 10);
+        }
+      }
+      if (state.tasbih.count === state.tasbih.target) {
+        playCompleteSound();
+        showToast('ما شاء الله! وصلت للهدف ✨');
+      }
+    };
+
+    window.resetTasbih = function() {
+      state.tasbih.count = 0;
+      document.getElementById('tasbih-count').textContent = '0';
+    };
+
+    window.completeFromTasbih = function() {
+      const dk = state.selectedDate;
+      const habitId = state.tasbih.habitId;
+      const habit = state.habits.find(h => h.id === habitId);
+      let newlyCompleted = false;
+
+      if (!state.logs[dk]) state.logs[dk] = { date: dk, completedIds: [], note: '' };
+      if (habitId && !state.logs[dk].completedIds.includes(habitId)) {
+        state.logs[dk].completedIds.push(habitId);
+        persistLog(dk);
+        newlyCompleted = true;
+        playCompleteSound();
+        showToast('تقبّل الله ذكرك! تم تسجيل البند ✓');
+      }
+      closeTasbihModal();
+      renderAll();
+
+      if (newlyCompleted && habit) {
+        triggerCardAndBurstFX(habitId, habit.points);
+        checkAndTriggerCelebration(dk);
+      }
+    };
+
+    /* ---------------------------------------------------------
+       12.5 SOUND & VISUAL CELEBRATION ENGINE (Tone.js + FX)
+       --------------------------------------------------------- */
+    let chimeSynth = null;
+    let celebrationSynth = null;
+
+    function ensureAudioReady() {
+      if (!state.soundEnabled || typeof Tone === 'undefined') return false;
+      try {
+        if (Tone.context.state !== 'running') {
+          Tone.start();
+        }
+        if (!chimeSynth) {
+          chimeSynth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: 'sine' },
+            envelope: { attack: 0.012, decay: 0.24, sustain: 0.08, release: 0.55 }
+          }).toDestination();
+          chimeSynth.volume.value = -10;
+        }
+        if (!celebrationSynth) {
+          celebrationSynth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: 'triangle' },
+            envelope: { attack: 0.02, decay: 0.35, sustain: 0.15, release: 0.9 }
+          }).toDestination();
+          celebrationSynth.volume.value = -9;
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function playCompleteSound() {
+      if (!ensureAudioReady()) return;
+      try {
+        const now = Tone.now();
+        // Warm, peaceful ascending chime (E5 -> B5)
+        chimeSynth.triggerAttackRelease('E5', '16n', now);
+        chimeSynth.triggerAttackRelease('B5', '8n', now + 0.09);
+      } catch (e) { /* Ignore audio errors safely */ }
+    }
+
+    function playUncheckSound() {
+      if (!ensureAudioReady()) return;
+      try {
+        const now = Tone.now();
+        chimeSynth.triggerAttackRelease('D4', '32n', now, 0.35);
+      } catch (e) { /* Ignore audio errors safely */ }
+    }
+
+    function playTasbihSound() {
+      if (!ensureAudioReady()) return;
+      try {
+        const now = Tone.now();
+        chimeSynth.triggerAttackRelease('G5', '64n', now, 0.32);
+      } catch (e) { /* Ignore audio errors safely */ }
+    }
+
+    function playCelebrationSound() {
+      if (!ensureAudioReady()) return;
+      try {
+        const now = Tone.now();
+        // Peaceful uplifting major-9 arpeggio
+        const notes = ['C5', 'E5', 'G5', 'B5', 'D6', 'C6'];
+        notes.forEach((note, idx) => {
+          celebrationSynth.triggerAttackRelease(note, idx === notes.length - 1 ? '2n' : '8n', now + idx * 0.11);
+        });
+      } catch (e) { /* Ignore audio errors safely */ }
+    }
+
+    window.toggleSoundEffects = function() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('icon-sound-on').classList.toggle('hidden', !state.soundEnabled);
+      document.getElementById('icon-sound-off').classList.toggle('hidden', state.soundEnabled);
+      if (state.soundEnabled) {
+        playCompleteSound();
+        showToast('تم تفعيل أصوات الإكمال 🔊');
+      } else {
+        showToast('تم كتم الأصوات 🔇');
+      }
+    };
+
+    function triggerCardAndBurstFX(habitId, points, clickX = null, clickY = null) {
+      const card = document.getElementById(`habit-card-${habitId}`);
+      let x = clickX;
+      let y = clickY;
+
+      if (card) {
+        card.classList.remove('habit-just-completed');
+        void card.offsetWidth; // Reflow to restart animation cleanly
+        card.classList.add('habit-just-completed');
+        setTimeout(() => card.classList.remove('habit-just-completed'), 600);
+
+        if (x === null || y === null) {
+          const rect = card.getBoundingClientRect();
+          x = rect.left + rect.width / 2;
+          y = rect.top + rect.height / 2;
+        }
+      }
+
+      if (x === null || y === null) {
+        x = window.innerWidth / 2;
+        y = window.innerHeight / 2;
+      }
+
+      spawnSparkleBurst(x, y, 12);
+      spawnFloatingPoints(x, y, points);
+    }
+
+    function spawnSparkleBurst(x, y, count = 12) {
+      const layer = document.getElementById('fx-layer');
+      if (!layer) return;
+      const colors = ['#DFB054', '#1D8474', '#3FA190', '#F59E0B', '#10B981'];
+      const symbols = ['✦', '•', '✨', '★'];
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const dist = 34 + Math.random() * 44;
+        const tx = Math.cos(angle) * dist;
+        const ty = Math.sin(angle) * dist - 10;
+
+        el.className = 'fx-sparkle font-bold select-none';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.fontSize = `${10 + Math.random() * 8}px`;
+        el.style.color = colors[i % colors.length];
+        el.style.setProperty('--tx', `${tx.toFixed(1)}px`);
+        el.style.setProperty('--ty', `${ty.toFixed(1)}px`);
+        el.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 240)}deg`);
+
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 760);
+      }
+    }
+
+    function spawnFloatingPoints(x, y, points) {
+      const layer = document.getElementById('fx-layer');
+      if (!layer) return;
+      const badge = document.createElement('div');
+      badge.className = 'fx-float-points px-3 py-1 rounded-full bg-brand-800 text-gold-100 text-xs font-extrabold font-num shadow-lg border border-gold-400/60';
+      badge.style.left = `${x}px`;
+      badge.style.top = `${Math.max(50, y - 14)}px`;
+      badge.textContent = `+${points} ✨`;
+
+      layer.appendChild(badge);
+      setTimeout(() => badge.remove(), 950);
+    }
+
+    function spawnCelebrationConfetti() {
+      const layer = document.getElementById('fx-layer');
+      if (!layer) return;
+      const palette = ['#DFB054', '#1D8474', '#15695C', '#F5D08A', '#3FA190', '#E6F4F1'];
+      const shapes = ['✦', '★', '●', '◆'];
+
+      for (let i = 0; i < 48; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'fx-confetti select-none';
+        piece.textContent = shapes[i % shapes.length];
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.fontSize = `${10 + Math.random() * 14}px`;
+        piece.style.color = palette[i % palette.length];
+        piece.style.animationDelay = `${Math.random() * 0.65}s`;
+        piece.style.setProperty('--dur', `${2.2 + Math.random() * 1.4}s`);
+        piece.style.setProperty('--drift', `${Math.round((Math.random() - 0.5) * 140)}px`);
+        piece.style.setProperty('--spin', `${Math.round((Math.random() - 0.5) * 720)}deg`);
+
+        layer.appendChild(piece);
+        setTimeout(() => piece.remove(), 4200);
+      }
+    }
+
+    function checkAndTriggerCelebration(dateKey) {
+      if (state.habits.length === 0) return;
+      const stats = getDayStats(dateKey);
+      const dailyHabits = state.habits.filter(h => h.frequency !== 'weekly');
+
+      const allHabitsDone = stats.completedCount === state.habits.length;
+      const allDailyDone = dailyHabits.length > 0 && dailyHabits.every(h => stats.completedSet.has(h.id));
+
+      const allKey = `all-${dateKey}`;
+      const dailyKey = `daily-${dateKey}`;
+
+      if (allHabitsDone && !state.celebratedMilestones.has(allKey)) {
+        state.celebratedMilestones.add(allKey);
+        state.celebratedMilestones.add(dailyKey);
+        openCelebrationModal(stats, true);
+      } else if (allDailyDone && !state.celebratedMilestones.has(dailyKey)) {
+        state.celebratedMilestones.add(dailyKey);
+        openCelebrationModal(stats, false);
+      }
+    }
+
+    function openCelebrationModal(stats, isFullAll) {
+      const { currentStreak } = calculateStreaks();
+      const userName = state.profile.name || 'صاحب المِشكاة';
+
+      document.getElementById('celebration-badge').textContent = isFullAll
+        ? '🌟 إنجاز استثنائي كامل (100%)'
+        : '✨ إتمام جميع عبادات اليوم';
+      document.getElementById('celebration-title').textContent = isFullAll
+        ? `ألف مبروك يا ${userName}! تقبّل الله`
+        : `مبارك يا ${userName}! تقبّل الله طاعتك`;
+      document.getElementById('celebration-subtitle').textContent = isFullAll
+        ? 'ما شاء الله تبارك الله! أتممت جميع بنودك اليومية والأسبوعية بالكامل — نسأل الله أن يتقبل منك، ويبارك في عمرك وعملك، ويزيدك نوراً وثباتاً.'
+        : 'ما شاء الله! أتممت جميع عباداتك وأذكارك اليومية بنور وثبات — تقبّل الله منك صالح الأعمال، وبارك لك في يومك وأدام عليك التوفيق.';
+
+      document.getElementById('celeb-points').textContent = stats.totalPoints;
+      document.getElementById('celeb-streak').textContent = `${currentStreak} يوم`;
+      document.getElementById('celeb-percent').textContent = `${stats.percent}%`;
+
+      setTimeout(() => {
+        playCelebrationSound();
+        spawnCelebrationConfetti();
+        const modal = document.getElementById('celebration-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }, 260);
+    }
+
+    window.closeCelebrationModal = function() {
+      const modal = document.getElementById('celebration-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    /* ---------------------------------------------------------
+       13. TIPS, SETTINGS, THEME & EXPORT / IMPORT
+       --------------------------------------------------------- */
+    window.openTipsModal = function() {
+      document.getElementById('tips-list').innerHTML = DAILY_TIPS.map((t, i) => `
+        <div class="p-3.5 rounded-2xl bg-surface-light dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700 flex items-start gap-3">
+          <span class="w-6 h-6 rounded-lg bg-brand-100 dark:bg-brand-900/60 text-brand-800 dark:text-brand-200 text-xs font-extrabold flex items-center justify-center shrink-0 font-num">${i + 1}</span>
+          <p class="text-sm text-slate-700 dark:text-slate-200 font-medium leading-relaxed">${escapeHtml(t)}</p>
+        </div>
+      `).join('');
+      const modal = document.getElementById('tips-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeTipsModal = function() {
+      const modal = document.getElementById('tips-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.openSettingsModal = function() {
+      document.getElementById('settings-name-input').value = state.profile.name;
+      document.getElementById('settings-start-date').value = state.profile.startDate || getTodayKey();
+      document.getElementById('settings-new-pass').value = '';
+
+      const acc = state.accounts.find(a => a.id === state.activeAccountId);
+      const hasPass = Boolean(acc && acc.passwordHash);
+      const badge = document.getElementById('settings-pass-status');
+      const removeBtn = document.getElementById('btn-remove-pass');
+
+      if (hasPass) {
+        badge.textContent = 'محمي بكلمة سر ✓';
+        badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300';
+        removeBtn.classList.remove('hidden');
+      } else {
+        badge.textContent = 'بدون قفل';
+        badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500';
+        removeBtn.classList.add('hidden');
+      }
+
+      const modal = document.getElementById('settings-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeSettingsModal = function() {
+      const modal = document.getElementById('settings-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.saveAccountPassword = async function() {
+      const newPass = document.getElementById('settings-new-pass').value.trim();
+      if (!newPass) {
+        showToast('اكتب كلمة السر الجديدة أولاً');
+        return;
+      }
+      const acc = state.accounts.find(a => a.id === state.activeAccountId);
+      if (!acc) return;
+      acc.passwordHash = await hashSecret(newPass);
+      await vaultDB.set('accounts_index', state.accounts);
+      document.getElementById('settings-new-pass').value = '';
+      openSettingsModal();
+      showToast('تم تفعيل قفل الحساب بكلمة سر 🔐');
+    };
+
+    window.removeAccountPassword = async function() {
+      const acc = state.accounts.find(a => a.id === state.activeAccountId);
+      if (!acc) return;
+      acc.passwordHash = '';
+      await vaultDB.set('accounts_index', state.accounts);
+      openSettingsModal();
+      showToast('تمت إزالة كلمة السر من حسابك ✓');
+    };
+
+    /* ---------------------------------------------------------
+       13.5 PRIVATE MULTI-ACCOUNT AUTH & SHARE MODAL LOGIC
+       --------------------------------------------------------- */
+    function showAuthError(msg) {
+      const box = document.getElementById('auth-error-box');
+      if (!msg) {
+        box.classList.add('hidden');
+        box.textContent = '';
+      } else {
+        box.textContent = msg;
+        box.classList.remove('hidden');
+      }
+    }
+
+    function openAuthOverlay(defaultTab = 'register') {
+      const overlay = document.getElementById('auth-overlay');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      showAuthError('');
+      switchAuthTab(defaultTab);
+    }
+
+    function hideAuthOverlay() {
+      const overlay = document.getElementById('auth-overlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    window.switchAuthTab = function(tab) {
+      state.authTab = tab;
+      showAuthError('');
+
+      const loginBtn = document.getElementById('auth-tab-login');
+      const regBtn = document.getElementById('auth-tab-register');
+      const loginPanel = document.getElementById('auth-panel-login');
+      const regPanel = document.getElementById('auth-panel-register');
+
+      if (tab === 'login') {
+        loginBtn.className = 'py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-surface-darkCard text-brand-900 dark:text-white shadow-sm transition-all';
+        regBtn.className = 'py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 transition-all';
+        loginPanel.classList.remove('hidden');
+        regPanel.classList.add('hidden');
+        renderSavedAccountsList();
+      } else {
+        regBtn.className = 'py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-surface-darkCard text-brand-900 dark:text-white shadow-sm transition-all';
+        loginBtn.className = 'py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 transition-all';
+        regPanel.classList.remove('hidden');
+        loginPanel.classList.add('hidden');
+      }
+    };
+
+    function renderSavedAccountsList() {
+      const wrap = document.getElementById('saved-accounts-wrap');
+      const listEl = document.getElementById('saved-accounts-list');
+
+      if (!state.accounts.length) {
+        wrap.classList.add('hidden');
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+      listEl.innerHTML = state.accounts.map(acc => `
+        <button type="button" onclick="quickSelectAccount('${acc.id}')"
+                class="w-full flex items-center justify-between gap-2 p-3 rounded-2xl bg-surface-light dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 hover:border-brand-500 transition-all text-right">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-xl bg-brand-100 dark:bg-brand-900/60 flex items-center justify-center text-sm shrink-0">🌿</span>
+            <div class="min-w-0">
+              <p class="text-sm font-extrabold text-slate-800 dark:text-white truncate">${escapeHtml(acc.displayName)}</p>
+              <p class="text-[11px] text-slate-400 font-semibold truncate">@${escapeHtml(acc.username)}</p>
+            </div>
+          </div>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-xl ${acc.passwordHash ? 'bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300' : 'bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300'}">
+            ${acc.passwordHash ? '🔒 بكلمة سر' : 'دخول مباشر ←'}
+          </span>
+        </button>
+      `).join('');
+    }
+
+    window.quickSelectAccount = async function(accountId) {
+      const acc = state.accounts.find(a => a.id === accountId);
+      if (!acc) return;
+      showAuthError('');
+
+      if (!acc.passwordHash) {
+        await loadAccountIntoState(acc.id);
+        showToast(`أهلاً بعودتك يا ${acc.displayName} 🌿`);
+      } else {
+        document.getElementById('login-username').value = acc.username;
+        document.getElementById('login-password').value = '';
+        document.getElementById('login-password').focus();
+        showToast(`أدخل كلمة السر لفتح حساب ${acc.displayName}`);
+      }
+    };
+
+    window.handleCreateAccount = async function(e) {
+      e.preventDefault();
+      showAuthError('');
+
+      const displayName = document.getElementById('reg-display-name').value.trim();
+      const rawUsername = document.getElementById('reg-username').value.trim();
+      const normalizedUser = rawUsername.toLowerCase();
+      const password = document.getElementById('reg-password').value.trim();
+
+      if (!displayName || !normalizedUser) {
+        showAuthError('يرجى كتابة الاسم واسم المستخدم');
+        return;
+      }
+
+      if (state.accounts.some(a => a.username.toLowerCase() === normalizedUser)) {
+        showAuthError('اسم المستخدم موجود بالفعل على هذا الجهاز — اختر اسماً آخر أو سجّل الدخول به.');
+        return;
+      }
+
+      const passwordHash = password ? await hashSecret(password) : '';
+      const newAcc = {
+        id: 'acc_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        username: rawUsername,
+        displayName,
+        passwordHash,
+        createdAt: new Date().toISOString()
+      };
+
+      state.accounts.push(newAcc);
+      await vaultDB.set('accounts_index', state.accounts);
+
+      document.getElementById('reg-display-name').value = '';
+      document.getElementById('reg-username').value = '';
+      document.getElementById('reg-password').value = '';
+
+      await loadAccountIntoState(newAcc.id);
+      showToast(`أهلاً بك يا ${displayName}! تم تجهيز مِشكاتك الخاصة ✨`);
+    };
+
+    window.handleLoginAccount = async function(e) {
+      e.preventDefault();
+      showAuthError('');
+
+      const usernameInput = document.getElementById('login-username').value.trim().toLowerCase();
+      const passwordInput = document.getElementById('login-password').value.trim();
+
+      const acc = state.accounts.find(a => a.username.toLowerCase() === usernameInput);
+      if (!acc) {
+        showAuthError('لم نجد حساباً بهذا الاسم على هذا الجهاز. يمكنك إنشاء حساب جديد الآن.');
+        return;
+      }
+
+      if (acc.passwordHash) {
+        const enteredHash = await hashSecret(passwordInput);
+        if (enteredHash !== acc.passwordHash) {
+          showAuthError('كلمة السر غير صحيحة، حاول مرة أخرى.');
+          return;
+        }
+      }
+
+      document.getElementById('login-password').value = '';
+      await loadAccountIntoState(acc.id);
+      showToast(`أهلاً بعودتك يا ${acc.displayName} 🌿`);
+    };
+
+    window.skipAuthAsGuest = async function() {
+      showAuthError('');
+      // Reuse existing guest account if already created, otherwise create one seamlessly
+      let guest = state.accounts.find(a => a.id === 'acc_guest_default');
+      if (!guest) {
+        guest = {
+          id: 'acc_guest_default',
+          username: 'ضيف',
+          displayName: 'صاحب المِشكاة',
+          passwordHash: '',
+          createdAt: new Date().toISOString()
+        };
+        state.accounts.push(guest);
+        await vaultDB.set('accounts_index', state.accounts);
+      }
+      await loadAccountIntoState(guest.id);
+      showToast('تم الدخول السريع — يمكنك تعديل اسمك في أي وقت 🌿');
+    };
+
+    window.lockOrLogoutAccount = async function() {
+      await saveActiveAccountToVault();
+      await vaultDB.set('active_account_id', null);
+      state.activeAccountId = null;
+      openAuthOverlay(state.accounts.length > 0 ? 'login' : 'register');
+      showToast('تم قفل الحساب بنجاح 🔒');
+    };
+
+    // Share with a Friend Modal
+    window.openShareModal = function() {
+      const currentUrl = (window.location.href && window.location.href.startsWith('http'))
+        ? window.location.href
+        : 'https://your-mishkat-link.pages.dev';
+
+      const inviteText = `🌿 أشاركك تطبيق "مِشكاة" لمتابعة العبادات والأذكار اليومية والشهرية.\n✨ كل شخص له حسابه الخاص على جهازه فقط، بدون إيميل ولا أي طرف ثالث!\n\nجرّبه من هنا:\n${currentUrl}`;
+      document.getElementById('share-message-box').value = inviteText;
+
+      const nativeBtn = document.getElementById('btn-native-share');
+      if (navigator.share) {
+        nativeBtn.classList.remove('hidden');
+      } else {
+        nativeBtn.classList.add('hidden');
+      }
+
+      const modal = document.getElementById('share-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeShareModal = function() {
+      const modal = document.getElementById('share-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.copyShareMessage = function() {
+      const box = document.getElementById('share-message-box');
+      if (!box) return;
+      box.select();
+      box.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ رسالة الدعوة والرابط! أرسلها لصديقك 🤝');
+      } catch (e) {
+        showToast('اضغط مطولاً على النص لنسخه');
+      }
+    };
+
+    window.shareViaNative = async function() {
+      const text = document.getElementById('share-message-box').value;
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'مِشكاة — رفيق العبادة والثبات',
+            text
+          });
+        } catch (e) { /* User cancelled share sheet */ }
+      }
+    };
+
+    window.saveProfileSettings = function(e) {
+      e.preventDefault();
+      const name = document.getElementById('settings-name-input').value.trim();
+      const startDate = document.getElementById('settings-start-date').value;
+      if (name) state.profile.name = name;
+      if (startDate) state.profile.startDate = startDate;
+      persistProfile();
+      closeSettingsModal();
+      renderAll();
+      showToast('تم حفظ إعداداتك الخاصة ✓');
+    };
+
+    window.toggleDarkMode = function() {
+      document.documentElement.classList.toggle('dark');
+    };
+
+    // Export Arabic-compatible CSV (UTF-8 BOM)
+    window.downloadCSV = function() {
+      const today = getTodayKey();
+      const keys = getDateRangeArray(addDays(today, -29), 30).reverse();
+      const headers = ['التاريخ', 'اليوم', 'النقاط', 'نسبة الالتزام %', 'عدد البنود المنجزة', 'البنود المنجزة', 'ملاحظة اليوم'];
+
+      const rows = keys.map(dk => {
+        const st = getDayStats(dk);
+        const dayName = AR_DAYS[fromDateKey(dk).getDay()];
+        const doneNames = state.habits
+          .filter(h => st.completedSet.has(h.id))
+          .map(h => h.title)
+          .join(' | ');
+        return [dk, dayName, st.totalPoints, st.percent, st.completedCount, doneNames, st.note];
+      });
+
+      const csvContent = '\uFEFF' + [headers, ...rows]
+        .map(row => row.map(cell => `"${String(cell || '').replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      triggerDownload(csvContent, `mishkat-report-${today}.csv`, 'text/csv;charset=utf-8;');
+      showToast('تم تحميل التقرير بصيغة CSV ✓');
+    };
+
+    // Export full private JSON backup
+    window.exportBackupJSON = function() {
+      const payload = {
+        app: 'Mishkat',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        profile: state.profile,
+        habits: state.habits,
+        logs: state.logs
+      };
+      triggerDownload(JSON.stringify(payload, null, 2), `mishkat-backup-${getTodayKey()}.json`, 'application/json');
+      showToast('تم تحميل النسخة الاحتياطية الخاصة بك ✓');
+    };
+
+    // Import private JSON backup
+    window.importBackupJSON = function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (data.profile) {
+            state.profile = data.profile;
+            persistProfile();
+          }
+          if (Array.isArray(data.habits) && data.habits.length > 0) {
+            state.habits = data.habits;
+            state.habits.forEach(h => persistHabit(h));
+          }
+          if (data.logs && typeof data.logs === 'object') {
+            state.logs = { ...state.logs, ...data.logs };
+            Object.keys(data.logs).forEach(dk => persistLog(dk));
+          }
+          closeSettingsModal();
+          renderAll();
+          showToast('تمت استعادة نسختك الاحتياطية بنجاح ✓');
+        } catch (err) {
+          console.error(err);
+          showToast('الملف غير صالح، تأكد من اختيار ملف نسخة مِشكاة');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    };
+
+    function triggerDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    /* ---------------------------------------------------------
+       14. HELPERS (Toast & Escaping)
+       --------------------------------------------------------- */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-3');
+      }, 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    /* ---------------------------------------------------------
+       15. BOOTSTRAP APP
+       --------------------------------------------------------- */
+    renderAll();
+    initPrivatePersistence();
+  </script>
+</body>
+</html>
